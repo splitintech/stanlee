@@ -12,6 +12,26 @@ from stanlee.jobs import Jobs
 from stanlee.service import Service
 
 
+def test_repeated_camera_label_keeps_the_selected_id():
+    options = ExportOptions("/tmp/input.pclx", ["/tmp/a.png"], camera="Camera Layer", camera_id=7)
+    args = native_arguments(options, [Path("/tmp/a.png")])
+    assert args[args.index("--camera") + 1] == "Camera Layer"
+    assert args[args.index("--camera-id") + 1] == "7"
+
+
+def test_missing_movie_encoder_fails_before_any_output(tmp_path):
+    source = tmp_path / "in.pclx"
+    source.write_bytes(b"project")
+    destination = tmp_path / "out.mp4"
+    executable = tmp_path / "Pencil2D"
+    executable.write_bytes(b"not-a-binary")
+    executable.chmod(0o755)
+    with pytest.raises(StanleeError, match="encoder_missing"):
+        export_saved(executable, Workspace([tmp_path]), ExportOptions(str(source), [str(destination)]))
+    assert not destination.exists()
+    assert list(tmp_path.glob("*.mp4")) == []
+
+
 def test_native_flags_repeat_exports_and_never_invent_fps():
     options = ExportOptions("/tmp/input.pclx", ["/tmp/a.mp4", "/tmp/b.png"], camera="Camera", width=640, height=480, start=2, end="last-sound")
     args = native_arguments(options, [Path(path) for path in options.outputs])

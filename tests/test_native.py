@@ -1003,6 +1003,53 @@ def test_native_movie_matches_selected_camera_image_composition(native):
     assert source.read_bytes() == before
 
 
+def test_repeated_camera_label_exports_only_the_selected_id(native):
+    import shutil
+    service, session, root = native
+    application = Path(os.environ["STANLEE_TEST_APP"])
+    encoder = application.parent / "plugins" / "ffmpeg"
+    if not encoder.is_file():
+        found = shutil.which("ffmpeg")
+        if not found:
+            pytest.skip("ffmpeg is required to decode the selected camera frames")
+        encoder = Path(found)
+    mutate(service, session, "camera.configure", {"index": 0, "width": 320, "height": 240})
+    mutate(service, session, "import.image", {"index": 1, "frame": 1, "path": str(bitmap_fixture(root)), "position": 4})
+    mutate(service, session, "bitmap.transform", {"index": 1, "frame": 1, "matrix": [40, 0, 0, 40, 0, 0]})
+    created = mutate(service, session, "layer.create", {"type": "camera", "name": "Second view"})
+    camera = created["layer_index"]
+    mutate(service, session, "camera.configure", {"index": camera, "width": 320, "height": 240})
+    mutate(service, session, "camera.key", {"index": camera, "frame": 1, "x": 90, "y": 35, "scale": 1, "rotation": 0, "overwrite": True})
+    mutate(service, session, "layer.update", {"index": camera, "name": "Camera Layer"})
+    named = [row for row in service.inspect(session)["layers"] if row["name"] == "Camera Layer"]
+    assert len(named) == 2
+    assert named[0]["native_id"] != named[1]["native_id"]
+    source = root / "repeated-label.pclx"
+    mutate(service, session, "document.save", {"path": str(source)})
+    ambiguous = root / "ambiguous.png"
+    with pytest.raises(StanleeError, match="native_failure"):
+        export_saved(application, service.workspace, ExportOptions(
+            str(source), [str(ambiguous)], camera="Camera Layer", width=320, height=240, end="1"))
+    assert not ambiguous.exists()
+
+    def export(native_id):
+        result = export_saved(application, service.workspace, ExportOptions(
+            str(source), [str(root / f"camera-{native_id}.png")], camera="Camera Layer",
+            camera_id=native_id, width=320, height=240, end="1"))
+        return Path(result["outputs"][0]["path"])
+
+    def decode(path):
+        result = subprocess.run(
+            [str(encoder), "-v", "error", "-i", str(path), "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+            capture_output=True, timeout=30, check=True)
+        assert len(result.stdout) == 320 * 240 * 3
+        return result.stdout
+
+    left, right = (decode(export(row["native_id"])) for row in named)
+    difference = sum(abs(a - b) for a, b in zip(left, right)) / len(left)
+    assert difference > 5, "The selected camera id must not render the other camera with the same label"
+
+
 def test_native_audio_document_exports_exit_cleanly_repeatedly(native):
     import wave
     service, session, root = native

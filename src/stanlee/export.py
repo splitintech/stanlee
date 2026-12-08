@@ -32,6 +32,7 @@ class ExportOptions:
     input: str
     outputs: list[str]
     camera: str | None = None
+    camera_id: int | None = None
     width: int | None = None
     height: int | None = None
     start: int = 1
@@ -48,6 +49,8 @@ class ExportOptions:
         for value in (self.width, self.height):
             if value is not None and (type(value) is not int or not 1 <= value <= 8192):
                 raise StanleeError("invalid_arguments", "Dimensions must be 1–8192")
+        if self.camera_id is not None and (type(self.camera_id) is not int or self.camera_id < 0):
+            raise StanleeError("invalid_arguments", "Camera id must be a non-negative integer")
         if type(self.start) is not int or not 1 <= self.start <= 1000000:
             raise StanleeError("invalid_arguments", "Invalid start frame")
         if self.end not in {"last", "last-sound"}:
@@ -76,6 +79,8 @@ def native_arguments(options: ExportOptions, outputs: list[Path]) -> list[str]:
         value = getattr(options, key)
         if value is not None:
             arguments += ["--" + key, str(value)]
+    if options.camera_id is not None:
+        arguments += ["--camera-id", str(options.camera_id)]
     if options.transparency:
         arguments.append("--transparency")
     return arguments
