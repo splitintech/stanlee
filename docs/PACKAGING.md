@@ -8,11 +8,30 @@ using an installed MCP wheel. The encoder's Mac libraries are isolated from Qt's
 media libraries even when their SONAMEs match. The headless platform plugin is
 included explicitly.
 
+The wheel is built once for the package workflow. Every editor archive records
+its filename and SHA-256. Packaging checks that the wheel and native source
+share the same operation registry. Acceptance checks the hash against the
+pip installation receipt and exercises that installed controller outside the
+source tree. The architecture merge and experimental publication gate require
+the same wheel hash across targets. For local acceptance, install the wheel
+in an isolated virtual environment and run the script with that environment’s
+Python.
+
+```sh
+python -m pip install /path/to/stanlee_mcp-0.1.0.dev0-py3-none-any.whl
+python packaging/accept_application.py \
+  --package /path/to/stanlee-experimental-macos-arm64-NATIVE_SHA.tar.gz \
+  --wheel /path/to/stanlee_mcp-0.1.0.dev0-py3-none-any.whl \
+  --target macos-arm64 --evidence /path/to/acceptance-macos-arm64.json
+```
+
 The reference fixture exercises atomic pressure edits and undo/redo, camera keys,
 vector geometry, imported independent sound bytes and decoder timing, save/new/
 reopen, PNG frames and an audio-bearing 24 FPS movie. It verifies output metadata
-and source-file preservation. This is automated SDK acceptance, separate from
-human/client acceptance and the complete editor reference workflow.
+and source-file preservation. It also checks a native vector transfer after
+reopening, compares ordered decoded MP4 RGB frames with opaque native PNG frames,
+and verifies the independent 440 Hz reference signal in decoded audio. Real
+assistant clients and human GUI interaction have their own acceptance receipts.
 
 Mac architecture artifacts are merged only when resources and source pins match;
 every executable and native dependency must contain both slices. The merged final

@@ -1,6 +1,6 @@
 # stanlee implementation and acceptance plan
 
-30 December 2026 · Proposed work · [Functional readiness audit](https://github.com/splitintech/stanlee/blob/a3dee622cbfb81557b55f44a82a048a6c8c71fb9/docs/audits/2026-12-30-functional-readiness.md) · [Planning baseline](https://github.com/splitintech/stanlee/commit/a3dee622cbfb81557b55f44a82a048a6c8c71fb9).
+30 December 2026 · Implementation updated 1 January 2027 · [Functional readiness audit](https://github.com/splitintech/stanlee/blob/a3dee622cbfb81557b55f44a82a048a6c8c71fb9/docs/audits/2026-12-30-functional-readiness.md) · [Planning baseline](https://github.com/splitintech/stanlee/commit/a3dee622cbfb81557b55f44a82a048a6c8c71fb9).
 
 **Starting point.** MCP, protocol and transport work in fixtures. The native editor extension is experimental and incomplete.
 
@@ -55,6 +55,16 @@ Verify platform encoder/toolchain pins, dependency notices and corresponding sou
 - Verify the Python transport and contracts. `python -m pytest -q tests/test_mcp.py tests/test_contracts.py tests/test_transport.py`.
 - Run the native/export coverage with the configured pinned editor and tools. `python -m pytest -q tests/test_native.py tests/test_export.py`.
 - Exercise package and release policy. `python -m pytest -q tests/test_release.py`.
+
+## Implementation evidence on 1 January 2027
+
+| Step | Implemented and exercised | Remaining qualification |
+| --- | --- | --- |
+| 1. Inventory | Regenerated the upstream inventory at `408563a37068daf7f1b4c6a9291daef039be8cb5`. The fingerprint check found zero additions, removals or changes. All 124 main-window actions have a reviewed result, with 53 implemented, 57 partial and 14 deferred. Each of the 89 advertised native commands has a [wire contract](../../contracts/operations.json) and a [native test reference](../../contracts/native-test-coverage.json). | The wider inventory has 2,021 pending internal APIs and controls. The reconciliation covers the pinned upstream revision. |
+| 2. Editor slice | `vector.transfer` copies curves and complete fills between exact visible vector keys, optionally translating the geometry. Cutting removes the originals in the same native history entry and rejects partial affected fills. Verify geometry, style, source and destination, rollback and save/reopen through the [native regression](../../tests/test_native.py). Native Pencil `74021686345916a69ef9c983e614e0eec98455d8` carries the change in [Pencil PR #7](https://github.com/splitintech/pencil/pull/7), stacked on [PR #6](https://github.com/splitintech/pencil/pull/6). | System clipboard, cross-document palette handling, unrestricted selections and the remaining preferences and dialogs are tracked in the [status inventory](../STATUS.md). |
+| 3. Persistence, export and recovery | Installed SDK qualification includes bitmap strokes, camera and timeline keys, native vector transfer, a saved and reopened document, ordered RGB frames and independent original test audio. The native and Python crash fixtures exercise editor archive publication and multi-directory output recovery. | Full historical-format, physical GUI input interleaving, power-loss, and platform-specific crash acceptance remain open. |
+| 4. Client matrix | The installed-wheel acceptance uses standard MCP over stdio and exercises the actual editor. Real-client results are recorded separately below. | Qualify the full reference workflow in Codex, Cursor and Claude Desktop on each supported OS. |
+| 5. Matched package | Editor archives bind the exact controller and native Git revisions, Qt version, architecture, contained source and notices, and wheel filename and SHA-256. Packaging requires identical native and wheel registries. Installed qualification requires the pip receipt for that exact wheel. Mac universal merging and the experimental publication gate enforce the same wheel hash across all targets. The native workflow runs once per pull request and on pushes to main. | Signed archive qualification, clean-machine Windows/Linux and macOS Intel, encoder reproducibility, distribution installation and production publication remain release gates. The project retains the source channel for the experimental `0.1.0.dev0` version. |
 
 ## Recovery and handoff
 

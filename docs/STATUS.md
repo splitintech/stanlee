@@ -1,10 +1,40 @@
-# Implementation status — 2026-11-03
+# Implementation status — 2027-01-01
 
 Stanlee is an experimental development build. The complete approved plan remains
 the scope contract; full Pencil2D coverage, alpha acceptance and stable release
 qualification remain unfinished.
 
-The native registry contains **88 operations**. Implemented workflows include
+The current native bridge and installed Python registry have **89 operations**.
+See the [operation contracts](../contracts/operations.json) for input, effects
+and undo, and the [native test index](../contracts/native-test-coverage.json)
+for the native fixture for each operation. The candidate code is pinned to
+[Pencil PR #7](https://github.com/splitintech/pencil/pull/7), stacked on
+[Pencil PR #6](https://github.com/splitintech/pencil/pull/6).
+
+Reconciliation at upstream `408563a37068daf7f1b4c6a9291daef039be8cb5`
+identified 2,159 entries, with zero added, removed or changed fingerprints
+against the recorded baseline. All 124 main-window actions have a reviewed
+disposition. The [inventory](../contracts/coverage.json) lists 53 implemented,
+57 partial and 14 deferred main-window actions. The other controls and native
+APIs still include 2,021 pending reviews. That total includes library APIs and
+dynamic UI expressions. Reconcile later upstream changes with
+`python scripts/inventory.py UPSTREAM_CHECKOUT --check`; the January review
+does not cover newer upstream revisions.
+
+| Workflow | Current scope and open work |
+| --- | --- |
+| Selections and clipboard | Explicit bitmap regions and vector curve/point IDs are supported. Global select/deselect, desktop clipboard and cross-document clipboard semantics remain open. |
+| Vector transfers | Exact-key transfer supports styles, pressure, translation, complete fills and one native undo across both keys. Cross-document palette remapping remains open. |
+| Timeline | Exact-key select, duplicate, move, reverse, remove and exposures have native contracts. Multi-layer repositioning, relative commands and flipping modes remain open. |
+| Preferences | Typed fields, shortcuts and known window controls are available. Full preference coverage and global tool defaults remain open. |
+| Dialogs | Typed document, media and application actions cover parts of several dialogs. Arbitrary modal dispatch, desktop integrations and external URL actions are deferred. |
+
+Current artifact, client and release evidence is recorded in the
+[implementation and acceptance plan](plans/2026-12-30-functional-readiness-implementation.md).
+
+## 3 November 2026 checkpoint
+
+That native registry contained **88 operations**. Implemented workflows include
 pressure strokes, native atomic history/rollback, layer editing, explicit timeline
 keys/exposure/reverse, animated cameras, vector geometry/styles/fill, palettes,
 independent audio/image import, playback/view controls, bitmap region inspection,
@@ -19,9 +49,9 @@ all forward mappings. Regeneration preserves reviews/rationale and invalidates
 changed fingerprints. Semantic review remains incomplete; raw inventory counts
 are not a product-completion percentage.
 
-## Current local source
+### Historical local source
 
-`build-manifest.json` pins native `f862a26167d207145972864b91d704758ce104c6`
+The November build manifest pinned native `f862a26167d207145972864b91d704758ce104c6`
 on the review integration branch. Local verification passes **241 Python/native
 integration, CLI, recovery and packaging tests**, with two Windows-only tests skipped
 on Mac, plus **83 native cases / 1,210 assertions** through qmake and CMake.

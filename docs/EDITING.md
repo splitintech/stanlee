@@ -108,6 +108,17 @@ explicit curve selection, affine transform, width/feather/color/visibility style
 native closed-path fill and deletion have separate operations. Invalid indices,
 singular transforms and unfillable paths fail without retaining partial edits.
 
+Use `vector.transfer` to copy an explicit list of curve IDs from `index` and
+`frame` to `target_index` and `target_frame`. Both layers must be visible
+and both frames must be exact vector keys in the same document. The optional
+`dx` and `dy` translate native geometry and complete fills. A copy appends
+curves in source order and leaves the source intact. A cut also removes the
+originals in the same undoable transaction. It requires a different exact key
+and every boundary curve for each affected fill. A copy of part of a fill
+copies only its selected curves. Inspect both keys with `vector.inspect` and
+use `history.undo` to restore both keys together. The desktop clipboard and
+cross-document transfer require separate workflows.
+
 Palette add/update/remove/move preserve native references. Used vector colors
 cannot be removed. Native XML/GPL import can append or replace; replacement must
 retain existing indices. Export requires an explicit granted path and overwrite
