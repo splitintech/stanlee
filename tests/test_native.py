@@ -32,6 +32,9 @@ def native(request):
         environment.update(QT_QPA_PLATFORM=os.environ.get("STANLEE_QPA_PLATFORM", "offscreen"), QT_STYLE_OVERRIDE="Fusion",
                            STANLEE_AUTOMATION="1", STANLEE_DISCOVERY_DIR=str(sessions),
                            STANLEE_WORKSPACES=str(root), STANLEE_SETTINGS_DIR=str(root/"settings"))
+        if getattr(request, 'param', None) == 'native-audio' and os.sys.platform == 'darwin':
+            # AVFoundation reports source durations through the native Cocoa event loop.
+            environment.update(QT_QPA_PLATFORM='cocoa', QT_MEDIA_BACKEND='darwin')
         if getattr(request, 'param', None) == 'isolated-temp':
             temporary = root/'native-temporary'; temporary.mkdir()
             environment.update(TMPDIR=str(temporary), TMP=str(temporary), TEMP=str(temporary))
@@ -854,6 +857,7 @@ def test_native_palette_roundtrip_and_used_color_guard(native):
         mutate(service,session,'edit.batch',{'operations':[{'operation':'palette.import','arguments':{'path':str(path)}}]})
 
 
+@pytest.mark.parametrize("native", ["native-audio"], indirect=True)
 def test_native_sound_asset_import_undo_source_independence_and_timing(native):
     import wave
     service,session,root=native
@@ -1149,6 +1153,7 @@ def test_repeated_camera_label_exports_only_the_selected_id(native):
     assert difference > 5, "The selected camera id must not render the other camera with the same label"
 
 
+@pytest.mark.parametrize("native", ["native-audio"], indirect=True)
 def test_native_audio_document_exports_exit_cleanly_repeatedly(native):
     import wave
     service, session, root = native
