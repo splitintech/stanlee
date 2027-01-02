@@ -177,5 +177,15 @@
       ]
     },
     "uninstall_preserved_artwork": true
+  },
+  "full_archive_suite": {
+    "test_source_revision": "38b3a6e5b80b0d19c23fa5f7dd0cbca412b9ed0b",
+    "archive_sha256": "e1504fac35c40e76ae0491fdf158797b2e58c4de9a4a53e5bc6116242742a5c8",
+    "passed": 249,
+    "skipped": 2,
+    "skip_scope": "Windows-only tests",
+    "failed": 0,
+    "duration_seconds": 182.29,
+    "qt_platform": "Offscreen default, with Cocoa and Darwin multimedia for the two audio-timing fixtures."
   }
 }

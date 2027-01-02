@@ -138,8 +138,9 @@ Both exact tests passed unchanged in a focused Cocoa rerun against the
 relocated editor. The concurrent offscreen run recorded 243 passed, two
 platform skips, two audio cases deselected for Cocoa and two native startup
 timeouts. Both startup cases passed unchanged against the relocated editor.
-These are separate runs. The final combined contracts, export and release
-check passed 42 tests.
+These are separate runs. The combined contracts, export and release check
+passed 42 tests. The final full suite against the exact extracted ARM64
+archive passed 249 tests with two Windows-only skips and zero failures.
 
 The two macOS native audio timing tests select Cocoa and the Darwin
 multimedia backend in their fixtures, including when the parent environment
