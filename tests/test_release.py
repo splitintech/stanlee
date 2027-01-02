@@ -4,11 +4,13 @@ import json
 import plistlib
 from pathlib import Path
 import sys
+import zipfile
 
 import pytest
 
 SCRIPTS = Path(__file__).resolve().parents[1]/'packaging'
 sys.path.insert(0, str(SCRIPTS))
+from package_application import wheel_manifest
 from publish_nightly import collect_assets, sha
 from qualify_release import evaluate
 
@@ -135,3 +137,17 @@ def test_staged_framework_identity_and_absolute_reference_relocate(tmp_path):
     assert '@rpath/Fixture.framework/Versions/A/Fixture' in run('otool', '-D', framework)
     assert '@loader_path/../Frameworks/Fixture.framework/Versions/A/Fixture' in run('otool', '-L', executable)
     run(executable)
+
+
+def test_cross_platform_registry_keeps_the_pinned_operation_bytes(tmp_path):
+    registry = tmp_path / "app/data/automation-operations.json"
+    registry.parent.mkdir(parents=True)
+    manifest = b'{"operations":["draw"]}\n'
+    registry.write_bytes(manifest.replace(b"\n", b"\r\n"))
+    wheel = tmp_path / "controller.whl"
+    with zipfile.ZipFile(wheel, "w") as archive:
+        archive.writestr("stanlee/operations.json", manifest)
+    assert wheel_manifest(wheel, tmp_path) == {"name": wheel.name, "sha256": sha(wheel)}
+    registry.write_bytes(manifest.replace(b"draw", b"erase"))
+    with pytest.raises(RuntimeError, match="differs from the pinned native bridge"):
+        wheel_manifest(wheel, tmp_path)

@@ -151,7 +151,10 @@ def linux_dependencies(root,qt):
 def wheel_manifest(wheel, native):
     registry = native / 'app/data/automation-operations.json'
     with zipfile.ZipFile(wheel) as archive:
-        if archive.read('stanlee/operations.json') != registry.read_bytes():
+        # The wheel may be built on Linux and validated against a Windows checkout.
+        packaged = archive.read('stanlee/operations.json').replace(b'\r\n', b'\n')
+        pinned = registry.read_bytes().replace(b'\r\n', b'\n')
+        if packaged != pinned:
             raise RuntimeError('Wheel operation registry differs from the pinned native bridge')
     return {'name': wheel.name, 'sha256': sha(wheel)}
 
