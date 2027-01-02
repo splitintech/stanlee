@@ -886,6 +886,9 @@ def test_native_playback_view_and_safe_close(native):
     service,session,root=native
     capabilities = service.command(session, 'session.capabilities', {})
     assert {'playback.set', 'events.poll', 'vector.transfer'} <= set(capabilities['operations'])
+    # Playback advances revisions. Give the stop command a full frame interval
+    # to inspect and dispatch under load.
+    mutate(service,session,'project.fps',{'fps':1})
     before = service.command(session, 'events.poll', {})['latest']
     mutate(service,session,'project.playback',{'loop':True,'ranged':True,'start':2,'end':8})
     started = mutate(service,session,'playback.set',{'playing':True,'sound':False})
