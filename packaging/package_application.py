@@ -165,7 +165,9 @@ def main():
         if encoder_build['architecture']!=args.architecture:raise RuntimeError('Encoder architecture differs from package target')
         for name,path in [('bin/ffmpeg',args.encoder),('bin/ffprobe',validator)]:
             if encoder_build['files'].get(name)!=sha(path):raise RuntimeError('Encoder bytes differ from source-build receipt')
-    version=run(args.qt_bin/'qmake','-query','QT_VERSION')
+    qmake = args.qt_bin / ('qmake.exe' if sys.platform == 'win32' else 'qmake')
+    version = run(qmake, '-query', 'QT_VERSION')
+    qt_plugins = Path(run(qmake, '-query', 'QT_INSTALL_PLUGINS'))
     encoder_info=run(args.encoder,'-version')
     if '--enable-nonfree' in encoder_info:raise RuntimeError('Nonredistributable FFmpeg configuration is not permitted')
     args.output.mkdir(parents=True,exist_ok=True)
@@ -186,7 +188,7 @@ def main():
                 if link.is_symlink() and not link.resolve().is_relative_to(bundle.resolve()):raise RuntimeError('Application link leaves the staged bundle: '+str(link))
             offscreen=bundle/'Contents/PlugIns/platforms/libqoffscreen.dylib'
             offscreen.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copy2(args.qt_bin.parent/'plugins/platforms/libqoffscreen.dylib',offscreen)
+            shutil.copy2(qt_plugins/'platforms/libqoffscreen.dylib',offscreen)
             run(args.qt_bin/'macdeployqt',bundle,'-always-overwrite','-no-strip','-executable='+str(offscreen))
             dependencies=mac_dependencies(bundle)
             for binary in bundle.rglob('*'):
@@ -197,7 +199,7 @@ def main():
             plugins=root/'plugins';plugins.mkdir();shutil.copy2(args.encoder,plugins/'ffmpeg.exe');shutil.copy2(validator,plugins/'ffprobe.exe')
             run(args.qt_bin/'windeployqt.exe','--release','--dir',root,executable)
             (root/'platforms').mkdir(exist_ok=True)
-            shutil.copy2(args.qt_bin.parent/'plugins/platforms/qoffscreen.dll',root/'platforms/qoffscreen.dll')
+            shutil.copy2(qt_plugins/'platforms/qoffscreen.dll',root/'platforms/qoffscreen.dll')
         else:
             (root/'bin').mkdir();executable=root/'bin/pencil2d-stanlee';shutil.copy2(args.application,executable)
             plugins=root/'bin/plugins';plugins.mkdir();shutil.copy2(args.encoder,plugins/'ffmpeg');shutil.copy2(validator,plugins/'ffprobe')
@@ -208,7 +210,7 @@ def main():
         license_text=run(args.encoder,'-L')
         license_start=license_text.find('ffmpeg is free software;')
         (notices/'ffmpeg-license.txt').write_text(license_text[license_start:] if license_start>=0 else license_text)
-        sbom=args.qt_bin.parent/'sbom'
+        sbom=Path(run(qmake, '-query', 'QT_INSTALL_PREFIX'))/'sbom'
         if sbom.is_dir():shutil.copytree(sbom,notices/'Qt-SBOM',dirs_exist_ok=True)
         # Provide the exact native corresponding source with every binary package.
         with (root/'native-source.tar').open('wb') as stream:

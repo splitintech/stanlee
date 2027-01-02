@@ -49,7 +49,8 @@
       "effects": "Native bitmap content transaction",
       "undo": "native_document_transaction",
       "inputs": "contracts/operations.json::bitmap.paper",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Explicit bitmap exact keys, threshold 0..255 and RGB options; at most four million processed pixels per command"
     },
     {
       "id": "app/ui/addtransparencytopaperdialog.ui::sb_threshold#1",
@@ -74,7 +75,8 @@
       "effects": "Native bitmap content transaction",
       "undo": "native_document_transaction",
       "inputs": "contracts/operations.json::bitmap.paper",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Explicit bitmap exact keys, threshold 0..255 and RGB options; at most four million processed pixels per command"
     },
     {
       "id": "app/ui/addtransparencytopaperdialog.ui::cb_Red#1",
@@ -99,7 +101,8 @@
       "effects": "Native bitmap content transaction",
       "undo": "native_document_transaction",
       "inputs": "contracts/operations.json::bitmap.paper",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Explicit bitmap exact keys, threshold 0..255 and RGB options; at most four million processed pixels per command"
     },
     {
       "id": "app/ui/addtransparencytopaperdialog.ui::cb_Green#1",
@@ -124,7 +127,8 @@
       "effects": "Native bitmap content transaction",
       "undo": "native_document_transaction",
       "inputs": "contracts/operations.json::bitmap.paper",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Explicit bitmap exact keys, threshold 0..255 and RGB options; at most four million processed pixels per command"
     },
     {
       "id": "app/ui/addtransparencytopaperdialog.ui::cb_Blue#1",
@@ -149,7 +153,8 @@
       "effects": "Native bitmap content transaction",
       "undo": "native_document_transaction",
       "inputs": "contracts/operations.json::bitmap.paper",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Explicit bitmap exact keys, threshold 0..255 and RGB options; at most four million processed pixels per command"
     },
     {
       "id": "app/ui/addtransparencytopaperdialog.ui::rbCurrentKeyframe#1",
@@ -174,7 +179,8 @@
       "effects": "Native bitmap content transaction",
       "undo": "native_document_transaction",
       "inputs": "contracts/operations.json::bitmap.paper",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Explicit bitmap exact keys, threshold 0..255 and RGB options; at most four million processed pixels per command"
     },
     {
       "id": "app/ui/addtransparencytopaperdialog.ui::rbAllKeyframes#1",
@@ -199,7 +205,8 @@
       "effects": "Native bitmap content transaction",
       "undo": "native_document_transaction",
       "inputs": "contracts/operations.json::bitmap.paper",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Explicit bitmap exact keys, threshold 0..255 and RGB options; at most four million processed pixels per command"
     },
     {
       "id": "app/ui/addtransparencytopaperdialog.ui::buttonBox#1",
@@ -224,7 +231,8 @@
       "effects": "Native bitmap content transaction",
       "undo": "native_document_transaction",
       "inputs": "contracts/operations.json::bitmap.paper",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Explicit bitmap exact keys, threshold 0..255 and RGB options; at most four million processed pixels per command; interactive dialog cancellation remains outside this bounded command"
     },
     {
       "id": "app/ui/addtransparencytopaperdialog.ui::zoomSlider#1",
@@ -2966,7 +2974,8 @@
       "effects": "Native operation; see shared contract effects",
       "undo": "See shared operation undo contract",
       "inputs": "contracts/operations.json::document.new",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Explicit discard for dirty documents"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionOpen#1",
@@ -2991,7 +3000,8 @@
       "effects": "Native operation; see shared contract effects",
       "undo": "See shared operation undo contract",
       "inputs": "contracts/operations.json::document.open",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Granted path and explicit discard"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionSave#1",
@@ -3016,7 +3026,8 @@
       "effects": "Native operation; see shared contract effects",
       "undo": "See shared operation undo contract",
       "inputs": "contracts/operations.json::document.save",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Explicit granted pclx output; legacy pcl pending"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionSave_as#1",
@@ -3041,7 +3052,8 @@
       "effects": "Native operation; see shared contract effects",
       "undo": "See shared operation undo contract",
       "inputs": "contracts/operations.json::document.save",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Explicit new pclx path; legacy format dialog choices pending"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionExit#1",
@@ -3066,7 +3078,8 @@
       "effects": "Native operation; see shared contract effects",
       "undo": "See shared operation undo contract",
       "inputs": "contracts/operations.json::session.close",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Clean document or explicit discard; refuses intervening changes"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionExport_ImageSeq#1",
@@ -3184,7 +3197,8 @@
       "effects": "Native operation; see shared contract effects",
       "undo": "See shared operation undo contract",
       "inputs": "contracts/operations.json::palette.export",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "XML round trip qualified; GPL fixture pending"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionImport_Image#1",
@@ -3209,7 +3223,8 @@
       "effects": "Native operation; see shared contract effects",
       "undo": "See shared operation undo contract",
       "inputs": "contracts/operations.json::import.image",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Bitmap fixture qualified; complete vector/image format matrix pending"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionImport_ImageSeq#1",
@@ -3290,7 +3305,8 @@
       "effects": "Native operation; see shared contract effects",
       "undo": "See shared operation undo contract",
       "inputs": "contracts/operations.json::audio.import",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Independent one-second WAV fixture; remaining decoder formats pending"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionImport_ImageSeqNum#1",
@@ -3480,17 +3496,17 @@
       "fingerprint": "97aa548cad454208b3297a10bc9c5fdd5b5c6b0520e7472a6ee6c8232c7570b0",
       "operation": null,
       "implementation": "deferred",
-      "documentation": "pending",
+      "documentation": "docs/STATUS.md",
       "tests": [],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review",
+      "preconditions": "Deferred",
+      "effects": "Unavailable through MCP",
+      "undo": "Not applicable",
+      "inputs": "Not applicable",
       "reviewed": true,
       "review_rationale": "Global canvas selection changes bitmap, vector and tool state. The bridge supports explicit vector IDs and bitmap regions; all/none selection semantics need their own contract."
     },
@@ -3504,17 +3520,17 @@
       "fingerprint": "9944963e73491523c5494a474249b03b72c88d1e48c578de85d43a46c0e64729",
       "operation": null,
       "implementation": "deferred",
-      "documentation": "pending",
+      "documentation": "docs/STATUS.md",
       "tests": [],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review",
+      "preconditions": "Deferred",
+      "effects": "Unavailable through MCP",
+      "undo": "Not applicable",
+      "inputs": "Not applicable",
       "reviewed": true,
       "review_rationale": "Global canvas selection changes bitmap, vector and tool state. The bridge supports explicit vector IDs and bitmap regions; all/none selection semantics need their own contract."
     },
@@ -3541,7 +3557,8 @@
       "effects": "Native operation; see shared contract effects",
       "undo": "See shared operation undo contract",
       "inputs": "contracts/operations.json::content.clear",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Exact keys on visible paintable layers; native undo"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionPreference#1",
@@ -3763,7 +3780,8 @@
       "effects": "Native operation; see shared contract effects",
       "undo": "See shared operation undo contract",
       "inputs": "contracts/operations.json::view.set",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Explicit view flip, outside content history"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionVertical_Flip#1",
@@ -3788,7 +3806,8 @@
       "effects": "Native operation; see shared contract effects",
       "undo": "See shared operation undo contract",
       "inputs": "contracts/operations.json::view.set",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Vertical parameter implemented; direct vertical fixture pending"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionGrid#1",
@@ -3917,7 +3936,8 @@
       "effects": "Native operation; see shared contract effects",
       "undo": "See shared operation undo contract",
       "inputs": "contracts/operations.json::project.playback",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Explicit loop/ranged/start/end values; undoable"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionNext_Frame#1",
@@ -4678,17 +4698,17 @@
       "fingerprint": "b5ef89a718e1516a2f0c19e284ec7d10def773a17707992f4fc450695eb859f1",
       "operation": null,
       "implementation": "deferred",
-      "documentation": "pending",
+      "documentation": "docs/STATUS.md",
       "tests": [],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review",
+      "preconditions": "Deferred",
+      "effects": "Unavailable through MCP",
+      "undo": "Not applicable",
+      "inputs": "Not applicable",
       "reviewed": true,
       "review_rationale": "Opens a browser, updater, desktop location or help UI. These external effects are outside deterministic document automation."
     },
@@ -4728,17 +4748,17 @@
       "fingerprint": "88d2b6013e0fc0c5a4be98c082ce711faa112a92d7a35d7f5f7eda605d64abb5",
       "operation": null,
       "implementation": "deferred",
-      "documentation": "pending",
+      "documentation": "docs/STATUS.md",
       "tests": [],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review",
+      "preconditions": "Deferred",
+      "effects": "Unavailable through MCP",
+      "undo": "Not applicable",
+      "inputs": "Not applicable",
       "reviewed": true,
       "review_rationale": "Global tool reset can replace persisted tool preferences and needs per-tool inspection and restore behavior."
     },
@@ -4823,7 +4843,8 @@
       "effects": "Native operation; see shared contract effects",
       "undo": "See shared operation undo contract",
       "inputs": "contracts/operations.json::project.playback",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Explicit loop/ranged/start/end values; undoable"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionFlip_X#1",
@@ -4848,7 +4869,8 @@
       "effects": "Native bitmap content transaction",
       "undo": "native_document_transaction",
       "inputs": "contracts/operations.json::bitmap.transform",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Explicit bitmap region/native affine transform; UI and vector selection workflow still pending"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionFlip_Y#1",
@@ -4873,7 +4895,8 @@
       "effects": "Native bitmap content transaction",
       "undo": "native_document_transaction",
       "inputs": "contracts/operations.json::bitmap.transform",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Explicit bitmap region/native affine transform; UI and vector selection workflow still pending"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionMove_Frame_Forward#1",
@@ -4937,17 +4960,17 @@
       "fingerprint": "8437cc8c3d5d5407624efb45e478d73e53e874c666eebffaf8ce2312f76e1551",
       "operation": null,
       "implementation": "deferred",
-      "documentation": "pending",
+      "documentation": "docs/STATUS.md",
       "tests": [],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review",
+      "preconditions": "Deferred",
+      "effects": "Unavailable through MCP",
+      "undo": "Not applicable",
+      "inputs": "Not applicable",
       "reviewed": true,
       "review_rationale": "Opens a browser, updater, desktop location or help UI. These external effects are outside deterministic document automation."
     },
@@ -4961,17 +4984,17 @@
       "fingerprint": "be39f058de74c3939f72676d8c678694e89773cbb9d4e7eb4af7aee9657e2f83",
       "operation": null,
       "implementation": "deferred",
-      "documentation": "pending",
+      "documentation": "docs/STATUS.md",
       "tests": [],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review",
+      "preconditions": "Deferred",
+      "effects": "Unavailable through MCP",
+      "undo": "Not applicable",
+      "inputs": "Not applicable",
       "reviewed": true,
       "review_rationale": "Opens a browser, updater, desktop location or help UI. These external effects are outside deterministic document automation."
     },
@@ -4985,17 +5008,17 @@
       "fingerprint": "57b67e4e899eee1019803471f85e18620d6f8c2d91a9328d55ebb5c774e069e4",
       "operation": null,
       "implementation": "deferred",
-      "documentation": "pending",
+      "documentation": "docs/STATUS.md",
       "tests": [],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review",
+      "preconditions": "Deferred",
+      "effects": "Unavailable through MCP",
+      "undo": "Not applicable",
+      "inputs": "Not applicable",
       "reviewed": true,
       "review_rationale": "Opens a browser, updater, desktop location or help UI. These external effects are outside deterministic document automation."
     },
@@ -5066,17 +5089,17 @@
       "fingerprint": "b4848698d3ece8082b0b77cedfd603bb2cd2015cb919c8987bb4a6f91a117ce9",
       "operation": null,
       "implementation": "deferred",
-      "documentation": "pending",
+      "documentation": "docs/STATUS.md",
       "tests": [],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review",
+      "preconditions": "Deferred",
+      "effects": "Unavailable through MCP",
+      "undo": "Not applicable",
+      "inputs": "Not applicable",
       "reviewed": true,
       "review_rationale": "Opens a browser, updater, desktop location or help UI. These external effects are outside deterministic document automation."
     },
@@ -5090,17 +5113,17 @@
       "fingerprint": "14c1f43ac0eb9dbe4a2b8e9b2ca4959fba350ec3ece949dbc9a3c8c324800b68",
       "operation": null,
       "implementation": "deferred",
-      "documentation": "pending",
+      "documentation": "docs/STATUS.md",
       "tests": [],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review",
+      "preconditions": "Deferred",
+      "effects": "Unavailable through MCP",
+      "undo": "Not applicable",
+      "inputs": "Not applicable",
       "reviewed": true,
       "review_rationale": "Opens a browser, updater, desktop location or help UI. These external effects are outside deterministic document automation."
     },
@@ -5114,17 +5137,17 @@
       "fingerprint": "0d7f47af8daefe8493d2c7d5b5f797b20ae0fab0e81bc1a64f970d724cb21e5a",
       "operation": null,
       "implementation": "deferred",
-      "documentation": "pending",
+      "documentation": "docs/STATUS.md",
       "tests": [],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review",
+      "preconditions": "Deferred",
+      "effects": "Unavailable through MCP",
+      "undo": "Not applicable",
+      "inputs": "Not applicable",
       "reviewed": true,
       "review_rationale": "Opens a browser, updater, desktop location or help UI. These external effects are outside deterministic document automation."
     },
@@ -5341,17 +5364,17 @@
       "fingerprint": "78f227cedd76745958e72f36b5c2c1f9695b0e2d5b5677be825b71b964e5eee3",
       "operation": null,
       "implementation": "deferred",
-      "documentation": "pending",
+      "documentation": "docs/STATUS.md",
       "tests": [],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review",
+      "preconditions": "Deferred",
+      "effects": "Unavailable through MCP",
+      "undo": "Not applicable",
+      "inputs": "Not applicable",
       "reviewed": true,
       "review_rationale": "Native toggling or alignment depends on active selection, pointer and timing state that the bridge cannot fully observe."
     },
@@ -5365,17 +5388,17 @@
       "fingerprint": "26f9c65fb6a29fedbbd8a6fe1fdfa9533b3b975bfb6a4d11ffe906455d932796",
       "operation": null,
       "implementation": "deferred",
-      "documentation": "pending",
+      "documentation": "docs/STATUS.md",
       "tests": [],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review",
+      "preconditions": "Deferred",
+      "effects": "Unavailable through MCP",
+      "undo": "Not applicable",
+      "inputs": "Not applicable",
       "reviewed": true,
       "review_rationale": "Native toggling or alignment depends on active selection, pointer and timing state that the bridge cannot fully observe."
     },
@@ -5389,17 +5412,17 @@
       "fingerprint": "40fb7c9fd1c432dd1d02883d6183873b7aec0dac5fe1c49e84b27e6549b589e9",
       "operation": null,
       "implementation": "deferred",
-      "documentation": "pending",
+      "documentation": "docs/STATUS.md",
       "tests": [],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review",
+      "preconditions": "Deferred",
+      "effects": "Unavailable through MCP",
+      "undo": "Not applicable",
+      "inputs": "Not applicable",
       "reviewed": true,
       "review_rationale": "Native toggling or alignment depends on active selection, pointer and timing state that the bridge cannot fully observe."
     },
@@ -5456,7 +5479,8 @@
       "effects": "Native operation; see shared contract effects",
       "undo": "See shared operation undo contract",
       "inputs": "contracts/operations.json::palette.import",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Native append implementation; XML replacement fixture currently qualified"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionImport_Replace_Palette#1",
@@ -5481,7 +5505,8 @@
       "effects": "Native operation; see shared contract effects",
       "undo": "See shared operation undo contract",
       "inputs": "contracts/operations.json::palette.import",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Preserves existing vector indices; full GPL format matrix pending"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionChangeLineColorCurrent_keyframe#1",
@@ -5732,17 +5757,17 @@
       "fingerprint": "89e688e7b5af648221291f9853e02b7e9dd4d479791d0e50e495b732d8e35ace",
       "operation": null,
       "implementation": "deferred",
-      "documentation": "pending",
+      "documentation": "docs/STATUS.md",
       "tests": [],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review",
+      "preconditions": "Deferred",
+      "effects": "Unavailable through MCP",
+      "undo": "Not applicable",
+      "inputs": "Not applicable",
       "reviewed": true,
       "review_rationale": "Opens a browser, updater, desktop location or help UI. These external effects are outside deterministic document automation."
     },
@@ -5795,7 +5820,8 @@
       "effects": "Native operation; see shared contract effects",
       "undo": "See shared operation undo contract",
       "inputs": "contracts/operations.json::view.set",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Native center parameter implemented; specific center fixture pending"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionReset_Rotation#1",
@@ -5849,7 +5875,8 @@
       "effects": "Native bitmap content transaction",
       "undo": "native_document_transaction",
       "inputs": "contracts/operations.json::bitmap.paper",
-      "reviewed": true
+      "reviewed": true,
+      "review_rationale": "Native paper algorithm on explicit exact bitmap keys; preserves native transparency and color classification semantics"
     },
     {
       "id": "app/ui/mainwindow2.ui::actionAdd_Frame_Exposure#1",

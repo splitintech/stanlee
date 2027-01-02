@@ -19,7 +19,7 @@ jobs:
           - {os: ubuntu-latest, qt: '5.15.2', arch: gcc_64, modules: ''}
           - {os: ubuntu-latest, qt: '6.5.3', arch: gcc_64, modules: 'qtmultimedia'}
           - {os: macos-15-intel, qt: '5.15.2', arch: clang_64, modules: ''}
-          - {os: macos-14, qt: '6.5.3', arch: clang_64, modules: 'qtmultimedia'}
+          - {os: macos-26, qt: '6.5.3', arch: clang_64, modules: 'qtmultimedia'}
           - {os: windows-2022, qt: '5.15.2', arch: win64_msvc2019_64, modules: ''}
           - {os: windows-2022, qt: '6.5.3', arch: win64_msvc2019_64, modules: 'qtmultimedia'}
     runs-on: ${{ matrix.os }}

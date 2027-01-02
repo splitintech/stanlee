@@ -112,6 +112,11 @@ def test_native_vector_points_edit_and_restore_through_history(native):
     assert transformed['segments'][0]['y'] == 10 and transformed['segments'][1]['y'] == 0
     mutate(service, session, 'history.undo', {})
     assert inspect()['curves'][0]['segments'][0]['y'] == 0
+    mutate(service, session, 'vector.delete_points', {'index': layer, 'frame': 1,
+        'points': [{'curve': 0, 'vertex': 1}]})
+    assert inspect()['curves'][0]['segment_count'] == 1
+    mutate(service, session, 'history.undo', {})
+    assert inspect()['curves'][0]['segment_count'] == 2
     mutate(service, session, 'vector.remove_point', {'index': layer, 'frame': 1, 'curve': 0, 'vertex': 1})
     assert inspect()['curves'][0]['segment_count'] == 1
     mutate(service, session, 'history.undo', {})
@@ -833,6 +838,10 @@ def test_native_palette_roundtrip_and_used_color_guard(native):
     colors=service.command(session,'palette.inspect',{})['colors'];index=len(colors)-1
     assert colors[-1]['name']=='Accent'
     mutate(service,session,'palette.update',{'index':index,'name':'Changed','color':'#aa3344'})
+    mutate(service,session,'palette.move',{'index':index,'target':0})
+    assert service.command(session,'palette.inspect',{})['colors'][0]['name']=='Changed'
+    mutate(service,session,'history.undo',{})
+    assert service.command(session,'palette.inspect',{})['colors'][-1]['name']=='Changed'
     path=root/'palette.xml';mutate(service,session,'palette.export',{'path':str(path)})
     assert path.is_file()
     mutate(service,session,'palette.remove',{'index':index})
@@ -875,7 +884,17 @@ def test_native_sound_asset_import_undo_source_independence_and_timing(native):
 
 def test_native_playback_view_and_safe_close(native):
     service,session,root=native
+    capabilities = service.command(session, 'session.capabilities', {})
+    assert {'playback.set', 'events.poll', 'vector.transfer'} <= set(capabilities['operations'])
+    before = service.command(session, 'events.poll', {})['latest']
     mutate(service,session,'project.playback',{'loop':True,'ranged':True,'start':2,'end':8})
+    started = mutate(service,session,'playback.set',{'playing':True,'sound':False})
+    assert started['playback']['playing'] is True
+    stopped = mutate(service,session,'playback.set',{'playing':False})
+    assert stopped['playback']['playing'] is False
+    events = service.command(session, 'events.poll', {'after': before})
+    assert {'project.playback', 'playback.set'} <= {event['kind'] for event in events['events']}
+    assert not events['gap'] and events['latest'] > before
     assert service.inspect(session)['playback']['loop']
     mutate(service,session,'history.undo',{})
     assert not service.inspect(session)['playback']['loop']
