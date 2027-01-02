@@ -110,7 +110,7 @@ def main():
             entry[key] = old.get(key, default)
         # A native fingerprint change invalidates the review, not its history.
         # Never silently discard reviewed/non-applicable decisions on a refresh.
-        for key in ("reviewed", "review_rationale"):
+        for key in ("reviewed", "review_rationale", "related_operations", "mcp_tools"):
             if key in old:
                 entry[key] = old[key]
         if old.get("fingerprint") != entry.get("fingerprint") and old.get("reviewed"):

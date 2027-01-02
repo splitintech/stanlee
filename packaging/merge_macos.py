@@ -24,7 +24,7 @@ def main():
             location=temp/name;location.mkdir()
             with tarfile.open(path) as archive:archive.extractall(location,filter='data')
             root=next(location.iterdir());roots.append(root);manifests.append(json.loads((root/'build-manifest.json').read_text()))
-        for key in ('native_revision','controller_revision','qt','encoder'):
+        for key in ('native_revision','controller_revision','qt','encoder','wheel'):
             if manifests[0][key]!=manifests[1][key]:raise RuntimeError('Architectures disagree on '+key)
         label='stanlee-experimental-macos-universal-'+manifests[0]['native_revision'][:12]
         merged=temp/label;shutil.copytree(roots[0],merged,symlinks=True)

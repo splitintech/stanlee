@@ -2,6 +2,7 @@
   "schema_version": 1,
   "upstream_revision": "408563a37068daf7f1b4c6a9291daef039be8cb5",
   "semantic_review_complete": false,
+  "retired_entries": [],
   "entries": [
     {
       "id": "app/ui/aboutdialog.ui::buttonBox#1",
@@ -3076,9 +3077,11 @@
       "family": "import_export",
       "fingerprint": "f5de97370fd7cd6ec62de3789570f0f8cf1fc23c1a70d55462bc037247fe8019",
       "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "implementation": "partial",
+      "documentation": "docs/PACKAGING.md",
+      "tests": [
+        "tests/test_native.py::test_native_movie_matches_selected_camera_image_composition"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
@@ -3087,7 +3090,14 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "The MCP job renders saved files or isolated document snapshots and validates before publication. Interactive dialog state and full format acceptance are deferred.",
+      "mcp_tools": [
+        "export_document",
+        "export_saved_project",
+        "job_status"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionExport_Image#1",
@@ -3098,9 +3108,11 @@
       "family": "import_export",
       "fingerprint": "32e49d4147d2b71e1f8f1813ef7733ec6a96dc86ebee9de95f05ee30bff099bb",
       "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "implementation": "partial",
+      "documentation": "docs/PACKAGING.md",
+      "tests": [
+        "tests/test_native.py::test_native_movie_matches_selected_camera_image_composition"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
@@ -3109,7 +3121,14 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "The MCP job renders saved files or isolated document snapshots and validates before publication. Interactive dialog state and full format acceptance are deferred.",
+      "mcp_tools": [
+        "export_document",
+        "export_saved_project",
+        "job_status"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionExport_Movie#1",
@@ -3120,9 +3139,11 @@
       "family": "import_export",
       "fingerprint": "08b3ad94cc00e5b8675ba4a23984cc6313053b59a591d41eae9441a2335e828b",
       "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "implementation": "partial",
+      "documentation": "docs/PACKAGING.md",
+      "tests": [
+        "tests/test_native.py::test_native_movie_matches_selected_camera_image_composition"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
@@ -3131,7 +3152,14 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "The MCP job renders saved files or isolated document snapshots and validates before publication. Interactive dialog state and full format acceptance are deferred.",
+      "mcp_tools": [
+        "export_document",
+        "export_saved_project",
+        "job_status"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionExport_Palette#1",
@@ -3218,9 +3246,11 @@
       "family": "import_export",
       "fingerprint": "61d7181ee4c99c4363917b0fa4f3291273b453c1810591fe26b2efc25614b476",
       "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "implementation": "partial",
+      "documentation": "docs/PACKAGING.md",
+      "tests": [
+        "tests/test_native.py::test_native_video_and_audio_import_jobs_preserve_requests_and_native_undo"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
@@ -3229,7 +3259,13 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "MCP import jobs decode media before publishing a native document transaction. Interactive importer dialogs are deferred.",
+      "mcp_tools": [
+        "import_media",
+        "job_status"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionImport_Sound#1",
@@ -3264,19 +3300,23 @@
       "label": "Image Predefined set...",
       "family": "import_export",
       "fingerprint": "012249d8826de3e93259cdc33f1d9e0d3eb86286740d0d9314f055e6f4af87c8",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "import.sequence",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_image_sequence_is_one_undoable_import_with_explicit_collisions"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_and_revision, no_active_human_tool_or_modal",
+      "effects": "document",
+      "undo": "native_document_transaction",
+      "inputs": "import.sequence",
+      "reviewed": true,
+      "review_rationale": "An explicit authorized file list imports in one transaction. GUI file-pattern discovery remains deferred."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionUndo#1",
@@ -3305,7 +3345,9 @@
         "properties": {},
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "reviewed": true,
+      "review_rationale": "Invoke the native history entry and return the resulting document state."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionRedo#1",
@@ -3334,7 +3376,9 @@
         "properties": {},
         "required": [],
         "additionalProperties": false
-      }
+      },
+      "reviewed": true,
+      "review_rationale": "Replay the native history entry and return the resulting document state."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionCut#1",
@@ -3348,18 +3392,23 @@
       "implementation": "partial",
       "documentation": "docs/EDITING.md",
       "tests": [
-        "tests/test_native.py::test_native_bitmap_region_transform_copy_cut_undo_and_paper"
+        "tests/test_native.py::test_native_bitmap_region_transform_copy_cut_undo_and_paper",
+        "tests/test_native.py::test_native_vector_transfer_undo_reopen_and_batch_rollback"
       ],
       "platforms": {
         "macos": "local_subset",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "Document-internal bitmap region copy/cut into explicit exact destination keys; system clipboard and vector transfer workflow pending",
-      "effects": "Native bitmap content transaction",
+      "preconditions": "authenticated_session, current_document_and_revision, no_active_human_tool_or_modal",
+      "effects": "document",
       "undo": "native_document_transaction",
-      "inputs": "contracts/operations.json::bitmap.copy",
-      "reviewed": true
+      "inputs": "bitmap.copy",
+      "reviewed": true,
+      "review_rationale": "Explicit source and destination transfer covers bitmap regions and vector curves with complete fills. Desktop clipboard and cross-document paste remain deferred.",
+      "related_operations": [
+        "vector.transfer"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionCopy#1",
@@ -3373,18 +3422,23 @@
       "implementation": "partial",
       "documentation": "docs/EDITING.md",
       "tests": [
-        "tests/test_native.py::test_native_bitmap_region_transform_copy_cut_undo_and_paper"
+        "tests/test_native.py::test_native_bitmap_region_transform_copy_cut_undo_and_paper",
+        "tests/test_native.py::test_native_vector_transfer_undo_reopen_and_batch_rollback"
       ],
       "platforms": {
         "macos": "local_subset",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "Document-internal bitmap region copy/cut into explicit exact destination keys; system clipboard and vector transfer workflow pending",
-      "effects": "Native bitmap content transaction",
+      "preconditions": "authenticated_session, current_document_and_revision, no_active_human_tool_or_modal",
+      "effects": "document",
       "undo": "native_document_transaction",
-      "inputs": "contracts/operations.json::bitmap.copy",
-      "reviewed": true
+      "inputs": "bitmap.copy",
+      "reviewed": true,
+      "review_rationale": "Explicit source and destination transfer covers bitmap regions and vector curves with complete fills. Desktop clipboard and cross-document paste remain deferred.",
+      "related_operations": [
+        "vector.transfer"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionPaste#1",
@@ -3398,18 +3452,23 @@
       "implementation": "partial",
       "documentation": "docs/EDITING.md",
       "tests": [
-        "tests/test_native.py::test_native_bitmap_region_transform_copy_cut_undo_and_paper"
+        "tests/test_native.py::test_native_bitmap_region_transform_copy_cut_undo_and_paper",
+        "tests/test_native.py::test_native_vector_transfer_undo_reopen_and_batch_rollback"
       ],
       "platforms": {
         "macos": "local_subset",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "Document-internal bitmap region copy/cut into explicit exact destination keys; system clipboard and vector transfer workflow pending",
-      "effects": "Native bitmap content transaction",
+      "preconditions": "authenticated_session, current_document_and_revision, no_active_human_tool_or_modal",
+      "effects": "document",
       "undo": "native_document_transaction",
-      "inputs": "contracts/operations.json::bitmap.copy",
-      "reviewed": true
+      "inputs": "bitmap.copy",
+      "reviewed": true,
+      "review_rationale": "Explicit source and destination transfer covers bitmap regions and vector curves with complete fills. Desktop clipboard and cross-document paste remain deferred.",
+      "related_operations": [
+        "vector.transfer"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionSelect_All#1",
@@ -3420,7 +3479,7 @@
       "family": "application",
       "fingerprint": "97aa548cad454208b3297a10bc9c5fdd5b5c6b0520e7472a6ee6c8232c7570b0",
       "operation": null,
-      "implementation": "pending",
+      "implementation": "deferred",
       "documentation": "pending",
       "tests": [],
       "platforms": {
@@ -3431,7 +3490,9 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "Global canvas selection changes bitmap, vector and tool state. The bridge supports explicit vector IDs and bitmap regions; all/none selection semantics need their own contract."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionDeselect_All#1",
@@ -3442,7 +3503,7 @@
       "family": "application",
       "fingerprint": "9944963e73491523c5494a474249b03b72c88d1e48c578de85d43a46c0e64729",
       "operation": null,
-      "implementation": "pending",
+      "implementation": "deferred",
       "documentation": "pending",
       "tests": [],
       "platforms": {
@@ -3453,7 +3514,9 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "Global canvas selection changes bitmap, vector and tool state. The bridge supports explicit vector IDs and bitmap regions; all/none selection semantics need their own contract."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionClearFrame#1",
@@ -3540,19 +3603,26 @@
       "label": "Zoom In",
       "family": "application",
       "fingerprint": "3ef90a93de36e6ef74d30d365960c0b13f924fa2b81f9abdaa56e70ee18dd853",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "view.set",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_playback_view_and_safe_close"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "view.set",
+      "reviewed": true,
+      "review_rationale": "The bridge sets and reads absolute viewport values. UI-relative increments, preset commands, and complete per-action equivalence remain deferred.",
+      "related_operations": [
+        "view.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionZoom_Out#1",
@@ -3562,19 +3632,26 @@
       "label": "Zoom Out",
       "family": "application",
       "fingerprint": "5ca673503b9fe360f1b306f6e22e0fad5e0f7fde64e1c2a49d29a55b8d28094d",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "view.set",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_playback_view_and_safe_close"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "view.set",
+      "reviewed": true,
+      "review_rationale": "The bridge sets and reads absolute viewport values. UI-relative increments, preset commands, and complete per-action equivalence remain deferred.",
+      "related_operations": [
+        "view.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionRotate_Clockwise#1",
@@ -3584,19 +3661,26 @@
       "label": "Rotate Clockwise",
       "family": "application",
       "fingerprint": "1f6a853f236b6ff707c53d25630c9b181930f6f03e878110648821c6c16df585",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "view.set",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_playback_view_and_safe_close"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "view.set",
+      "reviewed": true,
+      "review_rationale": "The bridge sets and reads absolute viewport values. UI-relative increments, preset commands, and complete per-action equivalence remain deferred.",
+      "related_operations": [
+        "view.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionRotate_Anticlockwise#1",
@@ -3606,19 +3690,26 @@
       "label": "Rotate Anticlockwise",
       "family": "application",
       "fingerprint": "a41a4db532b1a762b22f65cf9f7e6ee4e390d6205b13498334467fc3201f96fc",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "view.set",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_playback_view_and_safe_close"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "view.set",
+      "reviewed": true,
+      "review_rationale": "The bridge sets and reads absolute viewport values. UI-relative increments, preset commands, and complete per-action equivalence remain deferred.",
+      "related_operations": [
+        "view.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionReset_View#1",
@@ -3628,19 +3719,26 @@
       "label": "Reset",
       "family": "viewport",
       "fingerprint": "ceb30f4bae373ff89f5dd3dab2c13ffd66b9a7cd1c8ed3893a1c3412dc548ca2",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "view.set",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_playback_view_and_safe_close"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "view.set",
+      "reviewed": true,
+      "review_rationale": "The bridge sets and reads absolute viewport values. UI-relative increments, preset commands, and complete per-action equivalence remain deferred.",
+      "related_operations": [
+        "view.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionHorizontal_Flip#1",
@@ -3778,19 +3876,23 @@
       "label": "Play",
       "family": "application",
       "fingerprint": "b4ffc10d4d6d68ec5569d158d81dd737162c8cf81f9235213e2f4998b34e0ebe",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "playback.set",
+      "implementation": "implemented",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_playback_view_and_safe_close"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_and_revision, no_active_human_tool_or_modal",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "playback.set",
+      "reviewed": true,
+      "review_rationale": "Set and inspect the native playing state explicitly."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionLoop#1",
@@ -3825,19 +3927,26 @@
       "label": "Next Frame",
       "family": "timeline",
       "fingerprint": "9b92007ad90ca57773827c920235a05f32be9e16ad178152b85a0a73f9915254",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "timeline.scrub",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_drawing_save_reopen_and_undo"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "selection",
+      "undo": "not_applicable",
+      "inputs": "timeline.scrub",
+      "reviewed": true,
+      "review_rationale": "Callers inspect native layer keys and supply the exact frame. Relative shortcut behavior and wrapping remain deferred.",
+      "related_operations": [
+        "document.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionPrevious_Frame#1",
@@ -3847,19 +3956,26 @@
       "label": "Previous Frame",
       "family": "timeline",
       "fingerprint": "37d309061c38b395a7e1f7f6957dacc335026f9d3c2e1be3dc00bf440c7d49ae",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "timeline.scrub",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_drawing_save_reopen_and_undo"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "selection",
+      "undo": "not_applicable",
+      "inputs": "timeline.scrub",
+      "reviewed": true,
+      "review_rationale": "Callers inspect native layer keys and supply the exact frame. Relative shortcut behavior and wrapping remain deferred.",
+      "related_operations": [
+        "document.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionAdd_Frame#1",
@@ -3896,7 +4012,9 @@
           "frame"
         ],
         "additionalProperties": false
-      }
+      },
+      "reviewed": true,
+      "review_rationale": "Create an explicit frame on the current visible layer."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionDuplicate_Frame#1",
@@ -3945,7 +4063,9 @@
           "to"
         ],
         "additionalProperties": false
-      }
+      },
+      "reviewed": true,
+      "review_rationale": "Copy a named exact key to an empty target frame."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionRemove_Frame#1",
@@ -3994,7 +4114,9 @@
           "frames"
         ],
         "additionalProperties": false
-      }
+      },
+      "reviewed": true,
+      "review_rationale": "Remove explicit exact keys and preserve the required final drawable key."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionMove#1",
@@ -4004,19 +4126,26 @@
       "label": "Move",
       "family": "application",
       "fingerprint": "3ab8f777ca247152a462d496256c6c3f9914fddb331c3c7fdf0333fc7cca49e7",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "tool.select",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_tool_properties_validate_before_applying"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "tool.select",
+      "reviewed": true,
+      "review_rationale": "Choose a native tool type and inspect the current tool. Individual pointer gestures and settings parity must be qualified per tool.",
+      "related_operations": [
+        "tool.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionSelect#1",
@@ -4026,19 +4155,26 @@
       "label": "Select",
       "family": "application",
       "fingerprint": "67341a5e459582b156cf65cd56e2388c9b1ad4f52ec5d985d20910176ebc2c02",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "tool.select",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_tool_properties_validate_before_applying"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "tool.select",
+      "reviewed": true,
+      "review_rationale": "Choose a native tool type and inspect the current tool. Individual pointer gestures and settings parity must be qualified per tool.",
+      "related_operations": [
+        "tool.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionBrush#1",
@@ -4048,19 +4184,26 @@
       "label": "Brush",
       "family": "application",
       "fingerprint": "03b377f98e8536a6b2b10a5a21ec4b36e8a40a95c465a10830f6855c28172a7b",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "tool.select",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_tool_properties_validate_before_applying"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "tool.select",
+      "reviewed": true,
+      "review_rationale": "Choose a native tool type and inspect the current tool. Individual pointer gestures and settings parity must be qualified per tool.",
+      "related_operations": [
+        "tool.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionPolyline#1",
@@ -4070,19 +4213,26 @@
       "label": "Polyline",
       "family": "application",
       "fingerprint": "166340c94a5c51db65d04b0784624c956a46d759102cde445f2143022318bb8a",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "tool.select",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_tool_properties_validate_before_applying"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "tool.select",
+      "reviewed": true,
+      "review_rationale": "Choose a native tool type and inspect the current tool. Individual pointer gestures and settings parity must be qualified per tool.",
+      "related_operations": [
+        "tool.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionSmudge#1",
@@ -4092,19 +4242,26 @@
       "label": "Smudge",
       "family": "application",
       "fingerprint": "aacda519960f26b7d6089810b875f6db24a4c94ac5ce0b5de789002b25a6ee20",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "tool.select",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_tool_properties_validate_before_applying"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "tool.select",
+      "reviewed": true,
+      "review_rationale": "Choose a native tool type and inspect the current tool. Individual pointer gestures and settings parity must be qualified per tool.",
+      "related_operations": [
+        "tool.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionPen#1",
@@ -4114,19 +4271,26 @@
       "label": "Pen",
       "family": "application",
       "fingerprint": "cf6628908ae40a710950ceac2608c942eb05920fbcc3b5fbc85ae8aecf536105",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "tool.select",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_tool_properties_validate_before_applying"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "tool.select",
+      "reviewed": true,
+      "review_rationale": "Choose a native tool type and inspect the current tool. Individual pointer gestures and settings parity must be qualified per tool.",
+      "related_operations": [
+        "tool.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionHand#1",
@@ -4136,19 +4300,26 @@
       "label": "Hand",
       "family": "application",
       "fingerprint": "e9e5f805037067bdc3e5d3f28fe3d60571e9a057a2ebf7ec83f6a990441ae64c",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "tool.select",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_tool_properties_validate_before_applying"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "tool.select",
+      "reviewed": true,
+      "review_rationale": "Choose a native tool type and inspect the current tool. Individual pointer gestures and settings parity must be qualified per tool.",
+      "related_operations": [
+        "tool.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionPencil#1",
@@ -4158,19 +4329,26 @@
       "label": "Pencil",
       "family": "application",
       "fingerprint": "796520d1e3ed39ea09d5e2dabc374733384015ce16c79de610614b00982a72ed",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "tool.select",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_tool_properties_validate_before_applying"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "tool.select",
+      "reviewed": true,
+      "review_rationale": "Choose a native tool type and inspect the current tool. Individual pointer gestures and settings parity must be qualified per tool.",
+      "related_operations": [
+        "tool.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionBucket#1",
@@ -4180,19 +4358,26 @@
       "label": "Bucket",
       "family": "application",
       "fingerprint": "78588b96daf98a2e02a8e159728ff9fe7fc5ab4c6d85f4f328b1957a43a30406",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "tool.select",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_tool_properties_validate_before_applying"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "tool.select",
+      "reviewed": true,
+      "review_rationale": "Choose a native tool type and inspect the current tool. Individual pointer gestures and settings parity must be qualified per tool.",
+      "related_operations": [
+        "tool.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionEyedropper#1",
@@ -4202,19 +4387,26 @@
       "label": "Eyedropper",
       "family": "application",
       "fingerprint": "1a4d5cec1683cdb8286e1e10667f5fbc3a05a3becb6a0da110caf9e4768d6367",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "tool.select",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_tool_properties_validate_before_applying"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "tool.select",
+      "reviewed": true,
+      "review_rationale": "Choose a native tool type and inspect the current tool. Individual pointer gestures and settings parity must be qualified per tool.",
+      "related_operations": [
+        "tool.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionEraser#1",
@@ -4224,19 +4416,26 @@
       "label": "Eraser",
       "family": "application",
       "fingerprint": "4c2db88405e2003c313346c53da4ff1fd138bc59b83b445bb696f0ebe459d36d",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "tool.select",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_tool_properties_validate_before_applying"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "tool.select",
+      "reviewed": true,
+      "review_rationale": "Choose a native tool type and inspect the current tool. Individual pointer gestures and settings parity must be qualified per tool.",
+      "related_operations": [
+        "tool.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionNew_Bitmap_Layer#1",
@@ -4250,7 +4449,7 @@
       "implementation": "implemented",
       "documentation": "docs/EDITING.md",
       "tests": [
-        "tests/test_native.py::test_native_drawing_save_reopen_and_undo"
+        "tests/test_native.py::test_native_layer_properties_order_duplication_opacity_and_deletion"
       ],
       "platforms": {
         "macos": "local_native_test_passed",
@@ -4282,7 +4481,9 @@
           "name"
         ],
         "additionalProperties": false
-      }
+      },
+      "reviewed": true,
+      "review_rationale": "Create a layer with an explicit type and optional name through the native editor."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionNew_Vector_Layer#1",
@@ -4296,7 +4497,7 @@
       "implementation": "implemented",
       "documentation": "docs/EDITING.md",
       "tests": [
-        "tests/test_native.py::test_native_drawing_save_reopen_and_undo"
+        "tests/test_native.py::test_native_vector_transfer_undo_reopen_and_batch_rollback"
       ],
       "platforms": {
         "macos": "local_native_test_passed",
@@ -4328,7 +4529,9 @@
           "name"
         ],
         "additionalProperties": false
-      }
+      },
+      "reviewed": true,
+      "review_rationale": "Create a layer with an explicit type and optional name through the native editor."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionNew_Sound_Layer#1",
@@ -4342,7 +4545,7 @@
       "implementation": "implemented",
       "documentation": "docs/EDITING.md",
       "tests": [
-        "tests/test_native.py::test_native_drawing_save_reopen_and_undo"
+        "tests/test_native.py::test_native_sound_asset_import_undo_source_independence_and_timing"
       ],
       "platforms": {
         "macos": "local_native_test_passed",
@@ -4374,7 +4577,9 @@
           "name"
         ],
         "additionalProperties": false
-      }
+      },
+      "reviewed": true,
+      "review_rationale": "Create a layer with an explicit type and optional name through the native editor."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionNew_Camera_Layer#1",
@@ -4388,7 +4593,7 @@
       "implementation": "implemented",
       "documentation": "docs/EDITING.md",
       "tests": [
-        "tests/test_native.py::test_native_drawing_save_reopen_and_undo"
+        "tests/test_native.py::test_native_camera_animation_reset_preview_and_save_reopen"
       ],
       "platforms": {
         "macos": "local_native_test_passed",
@@ -4420,7 +4625,9 @@
           "name"
         ],
         "additionalProperties": false
-      }
+      },
+      "reviewed": true,
+      "review_rationale": "Create a layer with an explicit type and optional name through the native editor."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionDelete_Current_Layer#1",
@@ -4457,7 +4664,9 @@
           "index"
         ],
         "additionalProperties": false
-      }
+      },
+      "reviewed": true,
+      "review_rationale": "Delete an explicit native layer in a document history transaction."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionHelp#1",
@@ -4468,7 +4677,7 @@
       "family": "application",
       "fingerprint": "b5ef89a718e1516a2f0c19e284ec7d10def773a17707992f4fc450695eb859f1",
       "operation": null,
-      "implementation": "pending",
+      "implementation": "deferred",
       "documentation": "pending",
       "tests": [],
       "platforms": {
@@ -4479,7 +4688,9 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "Opens a browser, updater, desktop location or help UI. These external effects are outside deterministic document automation."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionAbout#1",
@@ -4489,19 +4700,23 @@
       "label": "About",
       "family": "application",
       "fingerprint": "95b51c5c0191e12d268e5ff1f8a6f628d17a3a1690b8f8e37e7d8d0152379384",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "application.info",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_preferences_shortcuts_captures_and_information"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session",
+      "effects": "observation",
+      "undo": "not_applicable",
+      "inputs": "application.info",
+      "reviewed": true,
+      "review_rationale": "Typed application information supplies the native version, Qt version, license and source links. The modal about dialog remains deferred."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionResetToolsDefault#1",
@@ -4512,7 +4727,7 @@
       "family": "tools",
       "fingerprint": "88d2b6013e0fc0c5a4be98c082ce711faa112a92d7a35d7f5f7eda605d64abb5",
       "operation": null,
-      "implementation": "pending",
+      "implementation": "deferred",
       "documentation": "pending",
       "tests": [],
       "platforms": {
@@ -4523,7 +4738,9 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "Global tool reset can replace persisted tool preferences and needs per-tool inspection and restore behavior."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionNext_KeyFrame#1",
@@ -4533,19 +4750,26 @@
       "label": "Next Keyframe",
       "family": "timeline",
       "fingerprint": "fabb3114f956ef6ffd0729f48b4ba1f4a90d2e7848fe4e0240ee477ca63d8da5",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "timeline.scrub",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_drawing_save_reopen_and_undo"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "selection",
+      "undo": "not_applicable",
+      "inputs": "timeline.scrub",
+      "reviewed": true,
+      "review_rationale": "Callers inspect native layer keys and supply the exact frame. Relative shortcut behavior and wrapping remain deferred.",
+      "related_operations": [
+        "document.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionPrev_KeyFrame#1",
@@ -4555,19 +4779,26 @@
       "label": "Previous KeyFrame",
       "family": "timeline",
       "fingerprint": "f6c3cbe090dfc9e6783a8a0165d93b61cbe7db3603a2b33f4d59d3c34b559eb0",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "timeline.scrub",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_drawing_save_reopen_and_undo"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "selection",
+      "undo": "not_applicable",
+      "inputs": "timeline.scrub",
+      "reviewed": true,
+      "review_rationale": "Callers inspect native layer keys and supply the exact frame. Relative shortcut behavior and wrapping remain deferred.",
+      "related_operations": [
+        "document.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionLoopControl#1",
@@ -4652,19 +4883,23 @@
       "label": "Move Frame Forward",
       "family": "timeline",
       "fingerprint": "72522f9cc05d35f733edfd39fd11d7a2fbac89beacf9584661396a5a7d606d33",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "timeline.move_key",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_timeline_move_duplicate_exposure_reverse_and_remove"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "document",
+      "undo": "native_document_transaction",
+      "inputs": "timeline.move_key",
+      "reviewed": true,
+      "review_rationale": "A typed one-key move or swap is available. Multi-layer selected-key movement and GUI collision semantics remain deferred."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionMove_Frame_Backward#1",
@@ -4674,19 +4909,23 @@
       "label": "Move Frame Backward",
       "family": "timeline",
       "fingerprint": "c7eb483c20bdc658690d3868d7381fa7d9b332e80a497c63315b34718955b054",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "timeline.move_key",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_timeline_move_duplicate_exposure_reverse_and_remove"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "document",
+      "undo": "native_document_transaction",
+      "inputs": "timeline.move_key",
+      "reviewed": true,
+      "review_rationale": "A typed one-key move or swap is available. Multi-layer selected-key movement and GUI collision semantics remain deferred."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionWebsite#1",
@@ -4697,7 +4936,7 @@
       "family": "application",
       "fingerprint": "8437cc8c3d5d5407624efb45e478d73e53e874c666eebffaf8ce2312f76e1551",
       "operation": null,
-      "implementation": "pending",
+      "implementation": "deferred",
       "documentation": "pending",
       "tests": [],
       "platforms": {
@@ -4708,7 +4947,9 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "Opens a browser, updater, desktop location or help UI. These external effects are outside deterministic document automation."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionReport_Bug#1",
@@ -4719,7 +4960,7 @@
       "family": "application",
       "fingerprint": "be39f058de74c3939f72676d8c678694e89773cbb9d4e7eb4af7aee9657e2f83",
       "operation": null,
-      "implementation": "pending",
+      "implementation": "deferred",
       "documentation": "pending",
       "tests": [],
       "platforms": {
@@ -4730,7 +4971,9 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "Opens a browser, updater, desktop location or help UI. These external effects are outside deterministic document automation."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionQuick_Guide#1",
@@ -4741,7 +4984,7 @@
       "family": "application",
       "fingerprint": "57b67e4e899eee1019803471f85e18620d6f8c2d91a9328d55ebb5c774e069e4",
       "operation": null,
-      "implementation": "pending",
+      "implementation": "deferred",
       "documentation": "pending",
       "tests": [],
       "platforms": {
@@ -4752,7 +4995,9 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "Opens a browser, updater, desktop location or help UI. These external effects are outside deterministic document automation."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionImport_AnimatedImage#1",
@@ -4789,9 +5034,11 @@
       "family": "import_export",
       "fingerprint": "04943d316d82be5914577b493311907cdb54d7cb69174b55463233f2ccae3b9d",
       "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "implementation": "partial",
+      "documentation": "docs/PACKAGING.md",
+      "tests": [
+        "tests/test_native.py::test_native_movie_matches_selected_camera_image_composition"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
@@ -4800,7 +5047,14 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "The MCP job renders saved files or isolated document snapshots and validates before publication. Interactive dialog state and full format acceptance are deferred.",
+      "mcp_tools": [
+        "export_document",
+        "export_saved_project",
+        "job_status"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionCheck_for_Updates#1",
@@ -4811,7 +5065,7 @@
       "family": "application",
       "fingerprint": "b4848698d3ece8082b0b77cedfd603bb2cd2015cb919c8987bb4a6f91a117ce9",
       "operation": null,
-      "implementation": "pending",
+      "implementation": "deferred",
       "documentation": "pending",
       "tests": [],
       "platforms": {
@@ -4822,7 +5076,9 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "Opens a browser, updater, desktop location or help UI. These external effects are outside deterministic document automation."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionForum#1",
@@ -4833,7 +5089,7 @@
       "family": "application",
       "fingerprint": "14c1f43ac0eb9dbe4a2b8e9b2ca4959fba350ec3ece949dbc9a3c8c324800b68",
       "operation": null,
-      "implementation": "pending",
+      "implementation": "deferred",
       "documentation": "pending",
       "tests": [],
       "platforms": {
@@ -4844,7 +5100,9 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "Opens a browser, updater, desktop location or help UI. These external effects are outside deterministic document automation."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionDiscord#1",
@@ -4855,7 +5113,7 @@
       "family": "application",
       "fingerprint": "0d7f47af8daefe8493d2c7d5b5f797b20ae0fab0e81bc1a64f970d724cb21e5a",
       "operation": null,
-      "implementation": "pending",
+      "implementation": "deferred",
       "documentation": "pending",
       "tests": [],
       "platforms": {
@@ -4866,7 +5124,9 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "Opens a browser, updater, desktop location or help UI. These external effects are outside deterministic document automation."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionZoom200#1",
@@ -4876,19 +5136,26 @@
       "label": "200%",
       "family": "application",
       "fingerprint": "18e8e9676f4f0b28d578d3b53013bcb5caa402ff93333412f4b3349930696374",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "view.set",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_playback_view_and_safe_close"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "view.set",
+      "reviewed": true,
+      "review_rationale": "The bridge sets and reads absolute viewport values. UI-relative increments, preset commands, and complete per-action equivalence remain deferred.",
+      "related_operations": [
+        "view.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionZoom300#1",
@@ -4898,19 +5165,26 @@
       "label": "300%",
       "family": "application",
       "fingerprint": "ecc0b198aa4d62b1f094ebad2f4dfc19b451ff5698d43ac586c7dca8e48623af",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "view.set",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_playback_view_and_safe_close"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "view.set",
+      "reviewed": true,
+      "review_rationale": "The bridge sets and reads absolute viewport values. UI-relative increments, preset commands, and complete per-action equivalence remain deferred.",
+      "related_operations": [
+        "view.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionZoom400#1",
@@ -4920,19 +5194,26 @@
       "label": "400%",
       "family": "application",
       "fingerprint": "671ccd6601b667affa03af19544533c0afef9df36c51bc7ea5d9f99609b652d3",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "view.set",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_playback_view_and_safe_close"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "view.set",
+      "reviewed": true,
+      "review_rationale": "The bridge sets and reads absolute viewport values. UI-relative increments, preset commands, and complete per-action equivalence remain deferred.",
+      "related_operations": [
+        "view.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionZoom50#1",
@@ -4942,19 +5223,26 @@
       "label": "50%",
       "family": "application",
       "fingerprint": "26160be790c9aa4a2d6ff09f46e8c5aa16062272d69a856f029e656b03ea2397",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "view.set",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_playback_view_and_safe_close"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "view.set",
+      "reviewed": true,
+      "review_rationale": "The bridge sets and reads absolute viewport values. UI-relative increments, preset commands, and complete per-action equivalence remain deferred.",
+      "related_operations": [
+        "view.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionZoom33#1",
@@ -4964,19 +5252,26 @@
       "label": "33%",
       "family": "application",
       "fingerprint": "74c672734a385fe0bbcfbf96ae5fd0e01beefafc487f0e7d99aca931831484b0",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "view.set",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_playback_view_and_safe_close"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "view.set",
+      "reviewed": true,
+      "review_rationale": "The bridge sets and reads absolute viewport values. UI-relative increments, preset commands, and complete per-action equivalence remain deferred.",
+      "related_operations": [
+        "view.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionZoom25#1",
@@ -4986,19 +5281,26 @@
       "label": "25%",
       "family": "application",
       "fingerprint": "7971a7053f89eb4d227aa3373aeba2bbf6dbbd5f99dcab443a66eb1037f4dd7b",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "view.set",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_playback_view_and_safe_close"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "view.set",
+      "reviewed": true,
+      "review_rationale": "The bridge sets and reads absolute viewport values. UI-relative increments, preset commands, and complete per-action equivalence remain deferred.",
+      "related_operations": [
+        "view.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionZoom100#1",
@@ -5008,19 +5310,26 @@
       "label": "100%",
       "family": "application",
       "fingerprint": "de656607652330c88ed5007bd9909493189d3ae7661a6d86d68e5e4b4909fe61",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "view.set",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_playback_view_and_safe_close"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "view.set",
+      "reviewed": true,
+      "review_rationale": "The bridge sets and reads absolute viewport values. UI-relative increments, preset commands, and complete per-action equivalence remain deferred.",
+      "related_operations": [
+        "view.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionFlip_inbetween#1",
@@ -5031,7 +5340,7 @@
       "family": "application",
       "fingerprint": "78f227cedd76745958e72f36b5c2c1f9695b0e2d5b5677be825b71b964e5eee3",
       "operation": null,
-      "implementation": "pending",
+      "implementation": "deferred",
       "documentation": "pending",
       "tests": [],
       "platforms": {
@@ -5042,7 +5351,9 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "Native toggling or alignment depends on active selection, pointer and timing state that the bridge cannot fully observe."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionFlip_rolling#1",
@@ -5053,7 +5364,7 @@
       "family": "application",
       "fingerprint": "26f9c65fb6a29fedbbd8a6fe1fdfa9533b3b975bfb6a4d11ffe906455d932796",
       "operation": null,
-      "implementation": "pending",
+      "implementation": "deferred",
       "documentation": "pending",
       "tests": [],
       "platforms": {
@@ -5064,7 +5375,9 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "Native toggling or alignment depends on active selection, pointer and timing state that the bridge cannot fully observe."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionPegbarAlignment#1",
@@ -5075,7 +5388,7 @@
       "family": "application",
       "fingerprint": "40fb7c9fd1c432dd1d02883d6183873b7aec0dac5fe1c49e84b27e6549b589e9",
       "operation": null,
-      "implementation": "pending",
+      "implementation": "deferred",
       "documentation": "pending",
       "tests": [],
       "platforms": {
@@ -5086,7 +5399,9 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "Native toggling or alignment depends on active selection, pointer and timing state that the bridge cannot fully observe."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionImport_MovieAudio#1",
@@ -5097,9 +5412,11 @@
       "family": "import_export",
       "fingerprint": "373732c9b6a6276d670c5f964bc3037a2060010d8b94eb93f630a3902195565c",
       "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "implementation": "partial",
+      "documentation": "docs/PACKAGING.md",
+      "tests": [
+        "tests/test_native.py::test_native_video_and_audio_import_jobs_preserve_requests_and_native_undo"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
@@ -5108,7 +5425,13 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "MCP import jobs decode media before publishing a native document transaction. Interactive importer dialogs are deferred.",
+      "mcp_tools": [
+        "import_media",
+        "job_status"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionImport_Append_Palette#1",
@@ -5168,19 +5491,23 @@
       "label": "Current keyframe",
       "family": "palette",
       "fingerprint": "a5d9c3f8bec8d4477dd4f49f241da20e95024194d183322dc8a74d4b145d4d60",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "vector.style",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_vector_geometry_styles_transforms_and_save"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_and_revision, no_active_human_tool_or_modal",
+      "effects": "document",
+      "undo": "native_document_transaction",
+      "inputs": "vector.style",
+      "reviewed": true,
+      "review_rationale": "Explicit vector curves can be recolored on an exact key; bulk layer-wide line recoloring and the native color dialog remain deferred."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionChangeLineColorAll_keyframes_on_layer#1",
@@ -5190,19 +5517,23 @@
       "label": "All keyframes on layer",
       "family": "palette",
       "fingerprint": "946315989620e659bd9d74f332f91b3543c06eb3107ad1d7758ab46a466dd9aa",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "vector.style",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_vector_geometry_styles_transforms_and_save"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_and_revision, no_active_human_tool_or_modal",
+      "effects": "document",
+      "undo": "native_document_transaction",
+      "inputs": "vector.style",
+      "reviewed": true,
+      "review_rationale": "Explicit vector curves can be recolored on an exact key; bulk layer-wide line recoloring and the native color dialog remain deferred."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionImportLayers_from_pclx#1",
@@ -5316,19 +5647,23 @@
       "label": "Reposition Selected Frames",
       "family": "timeline",
       "fingerprint": "3870ad7ebe943f7939691d704736970a8c2aef806cad791db3544c96482c79eb",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "timeline.move_key",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_timeline_move_duplicate_exposure_reverse_and_remove"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "document",
+      "undo": "native_document_transaction",
+      "inputs": "timeline.move_key",
+      "reviewed": true,
+      "review_rationale": "A typed one-key move or swap is available. Multi-layer selected-key movement and GUI collision semantics remain deferred."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionChangeLayerOpacity#1",
@@ -5384,7 +5719,8 @@
         ],
         "additionalProperties": false
       },
-      "remaining": "Native fade-in/fade-out dialog actions remain pending; explicit uniform opacity is implemented."
+      "reviewed": true,
+      "review_rationale": "Set per-key bitmap or vector opacity; interactive layer-wide selection remains deferred."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionOpen_Temporary_Directory#1",
@@ -5395,7 +5731,7 @@
       "family": "application",
       "fingerprint": "89e688e7b5af648221291f9853e02b7e9dd4d479791d0e50e495b732d8e35ace",
       "operation": null,
-      "implementation": "pending",
+      "implementation": "deferred",
       "documentation": "pending",
       "tests": [],
       "platforms": {
@@ -5406,7 +5742,9 @@
       "preconditions": "requires semantic review",
       "effects": "requires semantic review",
       "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "inputs": "requires semantic review",
+      "reviewed": true,
+      "review_rationale": "Opens a browser, updater, desktop location or help UI. These external effects are outside deterministic document automation."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionLockWindows#1",
@@ -5467,19 +5805,26 @@
       "label": "Reset Rotation",
       "family": "application",
       "fingerprint": "05d4b61eca72e5d2038ff32d1af71c2c2d54abedb8a9f35e80960494de8186fa",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "view.set",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_playback_view_and_safe_close"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_id, expected_revision, editor_idle",
+      "effects": "view",
+      "undo": "not_applicable",
+      "inputs": "view.set",
+      "reviewed": true,
+      "review_rationale": "The bridge sets and reads absolute viewport values. UI-relative increments, preset commands, and complete per-action equivalence remain deferred.",
+      "related_operations": [
+        "view.inspect"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionAdd_Transparency_to_paper#1",
@@ -5559,7 +5904,9 @@
           "delta"
         ],
         "additionalProperties": false
-      }
+      },
+      "reviewed": true,
+      "review_rationale": "Change the exposure of explicitly listed keys within native limits."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionSubtract_Frame_Exposure#1",
@@ -5614,7 +5961,9 @@
           "delta"
         ],
         "additionalProperties": false
-      }
+      },
+      "reviewed": true,
+      "review_rationale": "Change the exposure of explicitly listed keys within native limits."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionReverse_Frames_Order#1",
@@ -5663,7 +6012,9 @@
           "frames"
         ],
         "additionalProperties": false
-      }
+      },
+      "reviewed": true,
+      "review_rationale": "Reverse native exposure positions for explicit keys on one layer."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionRemove_Frames#1",
@@ -5712,7 +6063,9 @@
           "frames"
         ],
         "additionalProperties": false
-      }
+      },
+      "reviewed": true,
+      "review_rationale": "Remove explicit exact keys and preserve the required final drawable key."
     },
     {
       "id": "app/ui/mainwindow2.ui::actionStatusBar#1",
@@ -5748,19 +6101,27 @@
       "label": "Paste from Previous Keyframe",
       "family": "application",
       "fingerprint": "892a83daf59e5d58ef6e9042a7dac5afeade23e4a6c57b4aee3bc7fa1ed9089d",
-      "operation": null,
-      "implementation": "pending",
-      "documentation": "pending",
-      "tests": [],
+      "operation": "vector.transfer",
+      "implementation": "partial",
+      "documentation": "docs/EDITING.md",
+      "tests": [
+        "tests/test_native.py::test_native_vector_transfer_undo_reopen_and_batch_rollback",
+        "tests/test_native.py::test_native_bitmap_region_transform_copy_cut_undo_and_paper"
+      ],
       "platforms": {
         "macos": "unqualified",
         "windows": "unqualified",
         "linux": "unqualified"
       },
-      "preconditions": "requires semantic review",
-      "effects": "requires semantic review",
-      "undo": "requires semantic review",
-      "inputs": "requires semantic review"
+      "preconditions": "authenticated_session, current_document_and_revision, no_active_human_tool_or_modal",
+      "effects": "document",
+      "undo": "native_document_transaction",
+      "inputs": "vector.transfer",
+      "reviewed": true,
+      "review_rationale": "Callers name the previous exact key and geometry explicitly. Interactive previous-key discovery and selection remain deferred.",
+      "related_operations": [
+        "bitmap.copy"
+      ]
     },
     {
       "id": "app/ui/mainwindow2.ui::actionShowInvisibleLines#1",

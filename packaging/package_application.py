@@ -12,6 +12,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import zipfile
 
 
 def run(*args):
@@ -130,12 +131,21 @@ def linux_dependencies(root,qt):
     (root/'stanlee-native').chmod(0o755)
 
 
+def wheel_manifest(wheel, native):
+    registry = native / 'app/data/automation-operations.json'
+    with zipfile.ZipFile(wheel) as archive:
+        if archive.read('stanlee/operations.json') != registry.read_bytes():
+            raise RuntimeError('Wheel operation registry differs from the pinned native bridge')
+    return {'name': wheel.name, 'sha256': sha(wheel)}
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--native',type=Path,required=True)
     parser.add_argument('--application',type=Path,required=True)
     parser.add_argument('--qt-bin',type=Path,required=True)
     parser.add_argument('--encoder',type=Path,required=True)
+    parser.add_argument('--wheel',type=Path,required=True)
     parser.add_argument('--output',type=Path,required=True)
     parser.add_argument('--architecture',choices=['arm64','x86_64'],required=True)
     parser.add_argument('--license-dir',type=Path,action='append',default=[])
@@ -148,6 +158,7 @@ def main():
     revision=run('git','-C',args.native,'rev-parse','HEAD')
     if revision!=build['fork_revision']:raise RuntimeError('Native source differs from the immutable package pin')
     if run('git','-C',args.native,'status','--porcelain','--untracked-files=no'):raise RuntimeError('Native source has uncommitted changes')
+    wheel=wheel_manifest(args.wheel,args.native)
     encoder_build=None
     if args.encoder_manifest:
         encoder_build=json.loads(args.encoder_manifest.read_text())
@@ -205,7 +216,7 @@ def main():
         (root/'README.txt').write_text('Experimental Pencil2D-Stanlee snapshot. Full editor/client/release acceptance is unfinished.\nNo Developer ID/notarization or trusted Windows signing is claimed.\nInstall the matching stanlee-mcp wheel separately using Python 3.11+.\nReview build-manifest.json and licenses/.\n')
         manifest={'schema_version':1,'channel':'experimental','stable_qualified':False,'signing':'ad-hoc-only' if system=='macos' else 'unsigned',
                   'controller_revision':run('git','-C',repository,'rev-parse','HEAD'),'native_revision':revision,'upstream_revision':build['upstream_revision'],
-                  'platform':system,'architectures':[args.architecture],'qt':version,'bridge_protocol':build['bridge_protocol'],
+                  'wheel':wheel,'platform':system,'architectures':[args.architecture],'qt':version,'bridge_protocol':build['bridge_protocol'],
                   'encoder':encoder_info.splitlines()[0],'encoder_build':encoder_build,'dependencies':dependencies,
                   'build_host':platform.platform(),'requires':{'python':'3.11+ for the separate MCP package'},
                   'symlinks':{str(p.relative_to(root)):os.readlink(p) for p in root.rglob('*') if p.is_symlink()},

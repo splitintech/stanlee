@@ -749,6 +749,83 @@ def test_native_vector_geometry_styles_transforms_and_save(native):
     assert inspect()['curve_count']==1
 
 
+def test_native_vector_transfer_undo_reopen_and_batch_rollback(native):
+    service, session, root = native
+    source = mutate(service, session, "layer.create", {"type": "vector", "name": "Source"})["layer_index"]
+    destination = mutate(service, session, "layer.create", {"type": "vector", "name": "Destination"})["layer_index"]
+    mutate(service, session, "timeline.add_key", {"frame": 3})
+    points = [(15, -15), (15, 15), (-15, 15), (-15, -15)]
+    drawing = {
+        "origin": {"x": -15, "y": -15, "pressure": .5},
+        "segments": [{"x": x, "y": y, "c1x": x, "c1y": y, "c2x": x, "c2y": y, "pressure": .75}
+                     for x, y in points],
+        "color_index": 0, "width": 3, "variable_width": True,
+    }
+    mutate(service, session, "vector.path", {**drawing, "index": source, "frame": 1})
+    mutate(service, session, "vector.fill", {"index": source, "frame": 1, "curves": [0], "color_index": 0})
+    mutate(service, session, "vector.path", {**drawing, "index": destination, "frame": 3})
+    transfer = {"index": source, "frame": 1, "target_index": destination, "target_frame": 3,
+                "curves": [0], "dx": 40, "dy": -6}
+
+    def inspect(index, frame):
+        details = service.command(session, "vector.inspect", {"index": index, "frame": frame})
+        return details["curves"], details["areas"]
+
+    source_before = inspect(source, 1)
+    destination_before = inspect(destination, 3)
+    for invalid, error in [
+        ({"target_frame": 2}, "invalid_context"),
+        ({"target_index": 1}, "invalid_context"),
+        ({"target_index": source, "target_frame": 1, "cut": True}, "invalid_context"),
+        ({"curves": [1]}, "invalid_selection"),
+        ({"curves": [0, 0]}, "invalid_arguments"),
+    ]:
+        with pytest.raises(StanleeError, match=error):
+            mutate(service, session, "vector.transfer", {**transfer, **invalid})
+        assert inspect(source, 1) == source_before
+        assert inspect(destination, 3) == destination_before
+
+    mutate(service, session, "vector.transfer", transfer)
+    assert inspect(source, 1) == source_before
+    copied_curves, copied_areas = inspect(destination, 3)
+    assert len(copied_curves) == 2 and len(copied_areas) == 1
+    new_curve = copied_curves[1]
+    assert new_curve["origin"] == {"x": 25, "y": -21, "pressure": .5}
+    assert new_curve["width"] == 3 and new_curve["variable_width"] is True
+    assert new_curve["segments"][0]["c1x"] == 55 and new_curve["segments"][0]["c2y"] == -21
+    assert new_curve["segments"][0]["pressure"] == .75
+    assert {vertex["curve"] for vertex in copied_areas[0]["vertices"]} == {1}
+    assert copied_areas[0]["color_index"] == source_before[1][0]["color_index"]
+
+    mutate(service, session, "history.undo", {})
+    assert inspect(destination, 3) == destination_before
+    with pytest.raises(StanleeError, match="invalid_context"):
+        mutate(service, session, "edit.batch", {"operations": [
+            {"operation": "vector.transfer", "arguments": {**transfer, "cut": True}},
+            {"operation": "timeline.move_key", "arguments": {"index": destination, "from": 3, "to": 1}},
+        ]})
+    assert inspect(source, 1) == source_before
+    assert inspect(destination, 3) == destination_before
+    mutate(service, session, "history.redo", {})
+    assert inspect(destination, 3) == (copied_curves, copied_areas)
+    mutate(service, session, "history.undo", {})
+
+    mutate(service, session, "vector.transfer", {**transfer, "cut": True})
+    assert inspect(source, 1) == ([], [])
+    assert inspect(destination, 3) == (copied_curves, copied_areas)
+    mutate(service, session, "history.undo", {})
+    assert inspect(source, 1) == source_before
+    assert inspect(destination, 3) == destination_before
+    mutate(service, session, "history.redo", {})
+
+    path = root / "転送-reference.pclx"
+    mutate(service, session, "document.save", {"path": str(path)})
+    mutate(service, session, "document.new", {"discard": True})
+    mutate(service, session, "document.open", {"path": str(path)})
+    assert inspect(source, 1) == ([], [])
+    assert inspect(destination, 3) == (copied_curves, copied_areas)
+
+
 def test_native_palette_roundtrip_and_used_color_guard(native):
     service,session,root=native
     original=service.command(session,'palette.inspect',{})['colors']

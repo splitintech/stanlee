@@ -4,6 +4,7 @@ import argparse
 import asyncio
 import base64
 import hashlib
+from importlib.metadata import distribution
 import json
 import os
 from pathlib import Path
@@ -148,7 +149,7 @@ async def accept(root,application,python):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--package',type=Path,required=True)
-    parser.add_argument('--python',default=sys.executable)
+    parser.add_argument('--wheel',type=Path,required=True)
     parser.add_argument('--evidence',type=Path,required=True)
     parser.add_argument('--target',required=True)
     args=parser.parse_args()
@@ -157,6 +158,10 @@ def main():
         with tarfile.open(args.package) as archive:archive.extractall(unpacked,filter='data')
         package=next(unpacked.iterdir());manifest=json.loads((package/'build-manifest.json').read_text())
         assert manifest['channel']=='experimental' and not manifest['stable_qualified']
+        wheel_sha256 = digest(args.wheel)
+        assert manifest['wheel'] == {'name': args.wheel.name, 'sha256': wheel_sha256}
+        receipt = json.loads(distribution('stanlee-mcp').read_text('direct_url.json') or '{}')
+        assert receipt.get('archive_info', {}).get('hashes', {}).get('sha256') == wheel_sha256, 'Install the matched wheel before qualification'
         for name,checksum in manifest['files'].items():
             path=(package/name).resolve(strict=True)
             assert path.is_relative_to(package.resolve()),name
@@ -167,8 +172,8 @@ def main():
         if sys.platform=='darwin':application=package/'Pencil2D-Stanlee.app/Contents/MacOS/pencil2d-stanlee'
         elif sys.platform=='win32':application=package/'pencil2d-stanlee.exe'
         else:application=package/'bin/pencil2d-stanlee'
-        result=asyncio.run(accept(root,application,args.python))
-        result.update(target=args.target,controller_revision=manifest['controller_revision'],native_revision=manifest['native_revision'],package_sha256=digest(args.package),package_architectures=manifest['architectures'])
+        result=asyncio.run(accept(root,application,sys.executable))
+        result.update(target=args.target,controller_revision=manifest['controller_revision'],native_revision=manifest['native_revision'],package_sha256=digest(args.package),wheel_sha256=wheel_sha256,package_architectures=manifest['architectures'])
         args.evidence.write_text(json.dumps(result,indent=2)+'\n');print(json.dumps(result))
 
 

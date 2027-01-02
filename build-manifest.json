@@ -3,7 +3,7 @@
   "upstream_repository": "https://github.com/pencil2d/pencil",
   "upstream_revision": "408563a37068daf7f1b4c6a9291daef039be8cb5",
   "fork_repository": "https://github.com/splitintech/pencil",
-  "fork_revision": "f862a26167d207145972864b91d704758ce104c6",
+  "fork_revision": "10eac5af489bdee3057502bbd37863e85e8ef6be",
   "bridge_protocol": 1,
   "mcp_sdk": "2.3.0",
   "python_development": "3.12.15",
@@ -22,7 +22,7 @@
       "run": "https://github.com/splitintech/stanlee/actions/runs/41447495951"
     }
   },
-  "fork_branch": "stanlee/qualified-integration",
+  "fork_branch": "implementation/stanlee-vector-transfer-2027-01-01",
   "bridge_base_revision": "bd747d47d7500567c9b6cbe131adfe37b776d70c",
   "native_fixes": {
     "manifest": "patches/pencil2d/manifest.json",
