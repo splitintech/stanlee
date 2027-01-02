@@ -66,6 +66,40 @@ Verify platform encoder/toolchain pins, dependency notices and corresponding sou
 | 4. Client matrix | The installed-wheel acceptance uses standard MCP over stdio and exercises the actual editor. Real-client results are recorded separately below. | Qualify the full reference workflow in Codex, Cursor and Claude Desktop on each supported OS. |
 | 5. Matched package | Editor archives bind the exact controller and native Git revisions, Qt version, architecture, contained source and notices, and wheel filename and SHA-256. Packaging requires identical native and wheel registries. Installed qualification requires the pip receipt for that exact wheel. Mac universal merging and the experimental publication gate enforce the same wheel hash across all targets. The native workflow runs once per pull request and on pushes to main. | Signed archive qualification, clean-machine Windows/Linux and macOS Intel, encoder reproducibility, distribution installation and production publication remain release gates. The project retains the source channel for the experimental `0.1.0.dev0` version. |
 
+### Local macOS testing
+
+The native checkout at `74021686345916a69ef9c983e614e0eec98455d8` built with
+Qt 6.12.0 on macOS 27.2.1 arm64. The C++ suite passed 83 cases and 1,240
+assertions. Regeneration against the pinned upstream checkout found zero
+fingerprint changes. The source wheel from controller
+`7af801b9cc173c639eb39bb0464e7a993e329b01` was installed in a virtual
+environment outside the source tree. Its SHA-256 is
+`3525eb649e5ca3551f6a8c6215e95a40f8e1b2fdea158ab0dbee8b05505d2f3e`.
+
+- The original audio source-independence and repeated export tests both passed
+  with the native Cocoa editor and Qt's Darwin multimedia backend. The same
+  backend reported zero duration when the editor ran under Qt offscreen.
+  macOS package acceptance therefore opens the Cocoa editor for the audio
+  reference. The bundled offscreen plugin supports startup probes and
+  headless graphics rendering.
+- Codex CLI `0.180.0-alpha.5.1` connected to the installed wheel over standard
+  MCP. In a disposable native workspace, it applied and undid a bitmap
+  stroke and timeline transaction, copied a vector curve to an exact key,
+  undid and redid the transfer, and saved and reopened the PCLX. Independent
+  readback verified 24 FPS, keys 1 and 3, and an 800 × 600 preview. The Cocoa
+  window capture showed the drawing and the two keys. The saved drawing
+  SHA-256 is `031750060e9e08b6580856c3e3155ff4f319e161575ae877c86deb002cc47122`.
+  This first receipt used the native build output with the installed
+  controller.
+- Cursor Agent returned an authentication requirement before it could draw.
+  Claude Desktop was unavailable on the test machine. Windows, Linux and
+  macOS Intel client acceptance remain open.
+
+For a macOS source run with the Darwin backend, set
+`STANLEE_QPA_PLATFORM=cocoa` for the native audio tests. Production package
+verification checks the executable and its Qt plugin deployment after
+extraction.
+
 ## Recovery and handoff
 
 Keep the last known-compatible editor, wheel and schema manifest together. Disable an affected operation on version mismatch and preserve the last intact document or recovery file before restarting the client.
