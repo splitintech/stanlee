@@ -53,9 +53,19 @@ def mac_dependencies(bundle):
         for binary in files:
             done.add(binary)
             library_root=cli_libraries if binary.is_relative_to(cli_root) else frameworks
-            for line in run('otool','-L',binary).splitlines():
+            identities = run('otool', '-D', binary).splitlines()[1:]
+            identity = identities[0] if identities else None
+            references = run('otool', '-L', binary).splitlines()
+            if identity and identity.startswith('/'):
+                if binary.is_relative_to(library_root):
+                    identity_path = '@rpath/' + binary.relative_to(library_root).as_posix()
+                else:
+                    identity_path = '@loader_path/' + binary.name
+                run('install_name_tool', '-id', identity_path, binary)
+            for line in references:
                 if not line.startswith('\t'):continue
                 dependency=line.strip().split(' (compatibility')[0]
+                if dependency == identity:continue
                 if dependency.startswith('@rpath/') or '/Frameworks/' in dependency and dependency.startswith('@executable_path/'):
                     suffix=dependency.removeprefix('@rpath/') if dependency.startswith('@rpath/') else dependency.split('/Frameworks/',1)[1]
                     deployed=library_root/suffix
@@ -63,9 +73,16 @@ def mac_dependencies(bundle):
                     run('install_name_tool','-change',dependency,'@loader_path/'+os.path.relpath(deployed,binary.parent),binary)
                     continue
                 if not dependency.startswith('/') or dependency.startswith(('/System/','/usr/lib/')):continue
+                parts = Path(dependency).parts
+                framework = next((index for index, part in enumerate(parts) if part.endswith('.framework')), None)
+                if framework is not None:
+                    deployed = library_root.joinpath(*parts[framework:])
+                    if not deployed.is_file() or not deployed.resolve().is_relative_to(library_root.resolve()):
+                        raise RuntimeError('Qt framework was not deployed: ' + dependency)
+                    relative = os.path.relpath(deployed, binary.parent)
+                    run('install_name_tool', '-change', dependency, '@loader_path/' + relative, binary)
+                    continue
                 source=Path(dependency).resolve(strict=True)
-                if '.framework/' in str(source):
-                    raise RuntimeError('Qt framework was not deployed: '+dependency)
                 target=library_root/source.name
                 if target in sources and sources[target]!=source:raise RuntimeError('Conflicting dylib basename: '+source.name)
                 sources[target]=source

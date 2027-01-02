@@ -1,6 +1,7 @@
 """Release boundaries: final-byte integrity and incomplete evidence fail closed."""
 import importlib.util
 import json
+import plistlib
 from pathlib import Path
 import sys
 
@@ -93,3 +94,44 @@ def test_staged_encoder_replacement_preserves_an_external_symlink_target(tmp_pat
     install_tool(source,target)
     assert original.read_bytes()==b'external installed encoder'
     assert target.read_bytes()==b'pinned encoder' and not target.is_symlink()
+
+
+@pytest.mark.skipif(sys.platform != 'darwin', reason='Requires the macOS Mach-O toolchain')
+def test_staged_framework_identity_and_absolute_reference_relocate(tmp_path):
+    from package_application import mac_dependencies, run
+
+    bundle = tmp_path / 'Fixture.app'
+    framework = bundle / 'Contents/Frameworks/Fixture.framework/Versions/A/Fixture'
+    executable = bundle / 'Contents/MacOS/Fixture'
+    resources = framework.parent / 'Resources'
+    resources.mkdir(parents=True)
+    (resources / 'Info.plist').write_bytes(plistlib.dumps({
+        'CFBundleExecutable': 'Fixture',
+        'CFBundleIdentifier': 'net.splitin.stanlee.loader-library-fixture',
+        'CFBundlePackageType': 'FMWK',
+        'CFBundleVersion': '1',
+    }))
+    versions = framework.parent.parent
+    (versions / 'Current').symlink_to('A', target_is_directory=True)
+    (versions.parent / 'Resources').symlink_to('Versions/Current/Resources', target_is_directory=True)
+    (versions.parent / 'Fixture').symlink_to('Versions/Current/Fixture')
+    (executable.parent / 'plugins').mkdir(parents=True)
+    (bundle / 'Contents/Info.plist').write_bytes(plistlib.dumps({
+        'CFBundleExecutable': 'Fixture',
+        'CFBundleIdentifier': 'net.splitin.stanlee.loader-fixture',
+        'CFBundlePackageType': 'APPL',
+        'CFBundleVersion': '1',
+    }))
+    library = tmp_path / 'library.c'
+    library.write_text('int fixture(void) { return 0; }\n')
+    main = tmp_path / 'main.c'
+    main.write_text('extern int fixture(void);\nint main(void) { return fixture(); }\n')
+    host_identity = '/not-installed/Fixture.framework/Versions/A/Fixture'
+    run('cc', '-dynamiclib', '-install_name', host_identity, library, '-o', framework)
+    run('cc', main, framework, '-o', executable)
+
+    mac_dependencies(bundle)
+
+    assert '@rpath/Fixture.framework/Versions/A/Fixture' in run('otool', '-D', framework)
+    assert '@loader_path/../Frameworks/Fixture.framework/Versions/A/Fixture' in run('otool', '-L', executable)
+    run(executable)
