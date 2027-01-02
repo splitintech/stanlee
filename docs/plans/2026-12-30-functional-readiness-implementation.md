@@ -109,14 +109,41 @@ environment outside the source tree. Its SHA-256 is
   retained the original 440 Hz fixture tone across 1,206 post-trim samples.
   The relocated editor archive above carries Qt, source and notices and
   exercises native drawing and PNG export. It is the editor-only checkpoint.
+- The full ARM64 archive also passed clean extraction and installed-wheel
+  SDK acceptance with Qt 6.12.0 and the bundled, source-locked FFmpeg 9.0.2
+  encoder. The archive uses native `7402168` and packaging controller
+  `b0a7568`. It includes the native corresponding source, five pinned
+  encoder and codec source archives, notices and a per-file manifest. The
+  archive SHA-256 is
+  `e1504fac35c40e76ae0491fdf158797b2e58c4de9a4a53e5bc6116242742a5c8`.
+  Its installed wheel SHA-256 is
+  `d196c6ccc84d25483d43a7f5de4df76241cccf0d9ca68b30aadc1c5a9284458c`.
+  The bundled encoder reproduced the ordered PNG and MP4 frame comparison
+  and 440 Hz audio result above. Ad-hoc bundle verification passed. The exact
+  full archive also passed the installed paired-editor legacy document and
+  checkpoint recovery workflow. The [normalized receipt](../evidence/2027-01-01-macos-arm64-readiness.json)
+  records the matching experimental artifacts and checks.
 - Cursor Agent returned an authentication requirement before it could draw.
   Claude Desktop was unavailable on the test machine. Windows, Linux and
   macOS Intel client acceptance remain open.
 
-For a macOS source run with the Darwin backend, set
-`STANLEE_QPA_PLATFORM=cocoa` for the native audio tests. Production package
-verification checks the executable and its Qt plugin deployment after
-extraction.
+The broad Cocoa run recorded 245 passed, two skipped and two
+`stale_revision` rejections before the camera and vector test mutations.
+Both exact tests passed unchanged in a focused Cocoa rerun against the
+relocated editor. The concurrent offscreen run recorded 243 passed, two
+platform skips, two audio cases deselected for Cocoa and two native startup
+timeouts. Both startup cases passed unchanged against the relocated editor.
+These are separate runs. The final combined contracts, export and release
+check passed 42 tests.
+
+The two macOS native audio timing tests select Cocoa and the Darwin
+multimedia backend in their fixtures, including when the parent environment
+uses offscreen. The other fixtures keep their default platform. Production
+package verification checks the executable and its Qt plugin deployment
+after extraction. The experimental dry run rejected publication because only the
+local ARM64 target has a receipt for these exact bytes. Trusted signing,
+notarization and the remaining platform and client matrix require separate
+qualification.
 
 ## Recovery and handoff
 
