@@ -89,8 +89,26 @@ environment outside the source tree. Its SHA-256 is
   readback verified 24 FPS, keys 1 and 3, and an 800 × 600 preview. The Cocoa
   window capture showed the drawing and the two keys. The saved drawing
   SHA-256 is `031750060e9e08b6580856c3e3155ff4f319e161575ae877c86deb002cc47122`.
-  This first receipt used the native build output with the installed
-  controller.
+  The same workflow passed again using the extracted experimental ARM64
+  editor archive. Its SHA-256 is
+  `d5c8a777ab369e824a1ab3913c19d1e98d444f72c92f233456a8cc66fe1f0f09`.
+  The reopened archive-run drawing was
+  `0d71c64ed85b96e122e47edb0b797455650110da8b8040cb48e5bf7e76e2ec8e`.
+  The native preview and visually inspected GUI capture matched the build-output
+  run byte for byte.
+- The extracted editor paired with the last verified ordinary Pencil2D archive
+  passed bridge reconnection, workspace rejection, checkpoint recovery after
+  process death, Unicode naming, legacy PCL loading with companion data, and
+  ordered 96 × 64 PNG exports. In a disposable directory, the preceding and
+  current archive installs produced the same three frame hashes through
+  upgrade, downgrade and reinstall. Removing the app preserved the PCLX.
+- The full installed SDK fixture on the built editor passed with local FFmpeg
+  9.0.1. It rendered a 320 × 240 four-frame MP4 at 24 FPS and validated AVI,
+  WebM, GIF and APNG. The ordered MP4 frame errors against native PNGs were
+  0.105, 0.145, 0.143 and 0.171 mean absolute RGB levels. The decoded audio
+  retained the original 440 Hz fixture tone across 1,206 post-trim samples.
+  The relocated editor archive above carries Qt, source and notices and
+  exercises native drawing and PNG export. It is the editor-only checkpoint.
 - Cursor Agent returned an authentication requirement before it could draw.
   Claude Desktop was unavailable on the test machine. Windows, Linux and
   macOS Intel client acceptance remain open.
