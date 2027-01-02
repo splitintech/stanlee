@@ -31,7 +31,10 @@ reopen, PNG frames and an audio-bearing 24 FPS movie. It verifies output metadat
 and source-file preservation. It also checks a native vector transfer after
 reopening, compares ordered decoded MP4 RGB frames with opaque native PNG frames,
 and verifies the independent 440 Hz reference signal in decoded audio. Real
-assistant clients and human GUI interaction have their own acceptance receipts.
+assistant clients and human GUI interaction have their own acceptance receipts. The
+macOS run opens the Cocoa editor so it can exercise AVFoundation audio as an
+installed app does. The offscreen plugin remains bundled for startup probes,
+graphics exports and tests that do not depend on desktop audio metadata.
 
 Mac architecture artifacts are merged only when resources and source pins match;
 every executable and native dependency must contain both slices. The merged final

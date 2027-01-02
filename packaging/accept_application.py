@@ -80,7 +80,11 @@ async def accept(root,application,python):
     for key in ('QT_PLUGIN_PATH','QT_QPA_PLATFORM_PLUGIN_PATH','QML2_IMPORT_PATH','QML_IMPORT_PATH',
                 'LD_LIBRARY_PATH','DYLD_LIBRARY_PATH','DYLD_FRAMEWORK_PATH','QT_MEDIA_BACKEND'):
         os.environ.pop(key,None)
-    os.environ.update(QT_QPA_PLATFORM='offscreen',QT_STYLE_OVERRIDE='Fusion')
+    # Qualify desktop multimedia on macOS through the same window-system
+    # integration used by an installed app. Darwin's AVFoundation plugin can
+    # leave valid audio at zero duration under Qt's offscreen plugin.
+    platform_plugin = 'cocoa' if sys.platform == 'darwin' else 'offscreen'
+    os.environ.update(QT_QPA_PLATFORM=platform_plugin, QT_STYLE_OVERRIDE='Fusion')
     service=Service([str(root)],sessions,executable=str(application))
     service.launch()
     try:
