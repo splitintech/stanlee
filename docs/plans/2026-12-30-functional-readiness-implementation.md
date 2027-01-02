@@ -121,7 +121,12 @@ environment outside the source tree. Its SHA-256 is
   The bundled encoder reproduced the ordered PNG and MP4 frame comparison
   and 440 Hz audio result above. Ad-hoc bundle verification passed. The exact
   full archive also passed the installed paired-editor legacy document and
-  checkpoint recovery workflow. The [normalized receipt](../evidence/2027-01-01-macos-arm64-readiness.json)
+  checkpoint recovery workflow. Codex CLI completed the drawing, transfer,
+  undo/redo, save and reopen on these exact archive bytes. The reopened PCLX
+  SHA-256 is `a9c60061f9be8b88d385a6d6b95e5c007a345fd2ab661a806dfa9fa176be0d0b`.
+  The full archive also passed the isolated archive upgrade/downgrade and
+  reinstall workflow with matching frame hashes and artwork preservation after
+  uninstall. The [normalized receipt](../evidence/2027-01-01-macos-arm64-readiness.json)
   records the matching experimental artifacts and checks.
 - Cursor Agent returned an authentication requirement before it could draw.
   Claude Desktop was unavailable on the test machine. Windows, Linux and

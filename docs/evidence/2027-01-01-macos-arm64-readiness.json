@@ -124,5 +124,58 @@
     "remaining platforms and client combinations",
     "full native discovery inventory",
     "publication"
-  ]
+  ],
+  "installed_codex_cli": {
+    "client": "codex",
+    "fps": 24,
+    "bitmap_keys": [
+      1,
+      3
+    ],
+    "native_cocoa_window": true,
+    "vector_transfer": true,
+    "pclx_sha256": "a9c60061f9be8b88d385a6d6b95e5c007a345fd2ab661a806dfa9fa176be0d0b",
+    "native_save_reopen_observed": true,
+    "native_preview": [
+      800,
+      600
+    ],
+    "version": "0.180.0-alpha.5.1",
+    "package_sha256": "e1504fac35c40e76ae0491fdf158797b2e58c4de9a4a53e5bc6116242742a5c8",
+    "wheel_sha256": "d196c6ccc84d25483d43a7f5de4df76241cccf0d9ca68b30aadc1c5a9284458c",
+    "artifact_sha256": {
+      "client-reference.pclx": "a9c60061f9be8b88d385a6d6b95e5c007a345fd2ab661a806dfa9fa176be0d0b",
+      "frame-3.png": "8a43acadf78d635ce02ddf87ac1a6adaaca3225e9f9a19a48ba705988b0371b0",
+      "editor-window.png": "85d625b76000b3b349694a5922303f790308cc0ac71f908698665931830a2a92"
+    },
+    "client_configuration": "Scoped local MCP commands for the disposable drawing workspace"
+  },
+  "full_archive_lifecycle": {
+    "preceding_archive_sha256": "f0198c65e34da82368710461422f56cd74d36489b98431599baf99006a63e910",
+    "current_archive_sha256": "e1504fac35c40e76ae0491fdf158797b2e58c4de9a4a53e5bc6116242742a5c8",
+    "reference_drawing_sha256": "a9c60061f9be8b88d385a6d6b95e5c007a345fd2ab661a806dfa9fa176be0d0b",
+    "exports": {
+      "clean_archive_install": [
+        "e491fdf4b0019eaeeef892942666fc6db64e1f0dc45971087e899a4246208349",
+        "e491fdf4b0019eaeeef892942666fc6db64e1f0dc45971087e899a4246208349",
+        "433a38a6227e29144200c1aa5aeffde0aaf0b785338139419982f61b5c5a4339"
+      ],
+      "upgrade": [
+        "e491fdf4b0019eaeeef892942666fc6db64e1f0dc45971087e899a4246208349",
+        "e491fdf4b0019eaeeef892942666fc6db64e1f0dc45971087e899a4246208349",
+        "433a38a6227e29144200c1aa5aeffde0aaf0b785338139419982f61b5c5a4339"
+      ],
+      "downgrade": [
+        "e491fdf4b0019eaeeef892942666fc6db64e1f0dc45971087e899a4246208349",
+        "e491fdf4b0019eaeeef892942666fc6db64e1f0dc45971087e899a4246208349",
+        "433a38a6227e29144200c1aa5aeffde0aaf0b785338139419982f61b5c5a4339"
+      ],
+      "reinstall": [
+        "e491fdf4b0019eaeeef892942666fc6db64e1f0dc45971087e899a4246208349",
+        "e491fdf4b0019eaeeef892942666fc6db64e1f0dc45971087e899a4246208349",
+        "433a38a6227e29144200c1aa5aeffde0aaf0b785338139419982f61b5c5a4339"
+      ]
+    },
+    "uninstall_preserved_artwork": true
+  }
 }
