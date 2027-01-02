@@ -33,11 +33,12 @@ jobs:
       - uses: actions/upload-artifact@v7
         with: {name: experimental-python, path: 'dist/*', if-no-files-found: error, retention-days: 14}
   build:
+    needs: python
     strategy:
       fail-fast: false
       matrix:
         include:
-          - {os: macos-14, arch: arm64, qt_arch: clang_64, tag: macos-arm64}
+          - {os: macos-26, arch: arm64, qt_arch: clang_64, tag: macos-arm64}
           - {os: macos-15-intel, arch: x86_64, qt_arch: clang_64, tag: macos-x86_64}
           - {os: ubuntu-24.04, arch: x86_64, qt_arch: linux_gcc_64, tag: linux-x86_64}
           - {os: windows-2022, arch: x86_64, qt_arch: win64_msvc2022_64, tag: windows-x86_64}
@@ -96,12 +97,13 @@ jobs:
       - name: Windows encoder
         if: runner.os == 'Windows'
         run: choco install ffmpeg --yes --no-progress
-      - name: Build package source
+      - uses: actions/download-artifact@v8
+        with: {name: experimental-python, path: python-dist}
+      - name: Install native integration dependencies
         shell: bash
         run: |
           python -m pip install -r requirements.lock
           python -m pip install --no-deps -e .
-          python -m build
           python scripts/verify_native_fixes.py --native native
       - name: Native Unix build and tests
         if: runner.os != 'Windows'
@@ -136,11 +138,12 @@ jobs:
         if: runner.os != 'Windows'
         shell: bash
         run: |
+          wheel=$(find python-dist -name '*.whl')
           if [ "$RUNNER_OS" = macOS ]; then
             app=native/build/app/Pencil2D-Stanlee.app
-            python packaging/package_application.py --native native --application "$app" --qt-bin "$(dirname "$(command -v qmake)")" --encoder encoder/install/bin/ffmpeg --encoder-manifest encoder/install/build-manifest.json --architecture '${{ matrix.arch }}' --license-dir vendor-licenses/Qt --license-dir encoder/install/licenses/Encoder --output dist
+            python packaging/package_application.py --native native --application "$app" --wheel "$wheel" --qt-bin "$(dirname "$(command -v qmake)")" --encoder encoder/install/bin/ffmpeg --encoder-manifest encoder/install/build-manifest.json --architecture '${{ matrix.arch }}' --license-dir vendor-licenses/Qt --license-dir encoder/install/licenses/Encoder --output dist
           else
-            python packaging/package_application.py --native native --application native/build/app/pencil2d-stanlee --qt-bin "$(dirname "$(command -v qmake)")" --encoder "$(command -v ffmpeg)" --architecture '${{ matrix.arch }}' --license-dir vendor-licenses/Qt --output dist
+            python packaging/package_application.py --native native --application native/build/app/pencil2d-stanlee --wheel "$wheel" --qt-bin "$(dirname "$(command -v qmake)")" --encoder "$(command -v ffmpeg)" --architecture '${{ matrix.arch }}' --license-dir vendor-licenses/Qt --output dist
           fi
       - name: Deploy Windows application
         if: runner.os == 'Windows'
@@ -149,7 +152,8 @@ jobs:
           $app = Get-ChildItem native/build/app -Recurse -Filter pencil2d-stanlee.exe | Select-Object -First 1
           $encoder = Get-ChildItem C:/ProgramData/chocolatey/lib/ffmpeg -Recurse -Filter ffmpeg.exe | Select-Object -First 1
           $qtbin = Split-Path (Get-Command qmake).Source
-          python packaging/package_application.py --native native --application $app.FullName --qt-bin $qtbin --encoder $encoder.FullName --architecture x86_64 --license-dir vendor-licenses/Qt --output dist
+          $wheel = Get-ChildItem python-dist -Filter *.whl | Select-Object -First 1
+          python packaging/package_application.py --native native --application $app.FullName --wheel $wheel.FullName --qt-bin $qtbin --encoder $encoder.FullName --architecture x86_64 --license-dir vendor-licenses/Qt --output dist
           if ($LASTEXITCODE -ne 0) { throw 'package deployment failed' }
       - name: Install wheel and test relocated application
         shell: bash
@@ -157,9 +161,10 @@ jobs:
           python -m venv installed
           if [ "$RUNNER_OS" = Windows ]; then py=installed/Scripts/python; else py=installed/bin/python; fi
           "$py" -m pip install -r requirements.lock
-          "$py" -m pip install --no-deps dist/*.whl
+          wheel=$(find python-dist -name '*.whl')
+          "$py" -m pip install --no-deps "$wheel"
           package=$(find dist -name 'stanlee-experimental-*.tar.gz' | head -1)
-          "$py" packaging/accept_application.py --package "$package" --python "$py" --target '${{ matrix.tag }}' --evidence 'dist/acceptance-${{ matrix.tag }}.json'
+          "$py" packaging/accept_application.py --package "$package" --wheel "$wheel" --target '${{ matrix.tag }}' --evidence 'dist/acceptance-${{ matrix.tag }}.json'
       - uses: actions/upload-artifact@v7
         with:
           name: experimental-${{ matrix.tag }}
@@ -171,7 +176,7 @@ jobs:
           retention-days: 14
   universal:
     needs: build
-    runs-on: macos-14
+    runs-on: macos-26
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v6
@@ -191,7 +196,7 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - {os: macos-14, arch: arm64}
+          - {os: macos-26, arch: arm64}
           - {os: macos-15-intel, arch: x86_64}
     runs-on: ${{ matrix.os }}
     steps:
@@ -205,7 +210,7 @@ jobs:
       - run: python -m pip install -r requirements.lock
       - run: python -m pip install --no-deps python-dist/*.whl
       - name: Accept universal final bytes on this architecture
-        run: python packaging/accept_application.py --package dist/stanlee-experimental-*.tar.gz --target macos-universal-${{ matrix.arch }} --evidence acceptance-macos-universal-${{ matrix.arch }}.json
+        run: python packaging/accept_application.py --package dist/stanlee-experimental-*.tar.gz --wheel python-dist/*.whl --target macos-universal-${{ matrix.arch }} --evidence acceptance-macos-universal-${{ matrix.arch }}.json
       - uses: actions/upload-artifact@v7
         with: {name: 'experimental-acceptance-macos-universal-${{ matrix.arch }}', path: 'acceptance-*.json', if-no-files-found: error, retention-days: 14}
   provenance:

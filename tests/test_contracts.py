@@ -63,3 +63,26 @@ def test_live_launch_rejects_an_executable_without_bridge_identity(tmp_path):
     with pytest.raises(StanleeError, match="unsupported_capability"):
         service.launch()
     assert service.children == []
+
+
+def test_native_operation_evidence_and_main_window_mappings_are_current():
+    root = Path(__file__).resolve().parents[1]
+    evidence = json.loads((root / 'contracts/native-test-coverage.json').read_text(encoding="utf-8"))
+    assert evidence.keys() == OPERATIONS.keys()
+    for operation, reference in evidence.items():
+        path, test = reference.split('::')
+        module = (root / path).read_text(encoding="utf-8")
+        assert f'def {test}(' in module, operation
+
+    coverage = json.loads((root / 'contracts/coverage.json').read_text(encoding="utf-8"))
+    links = {operation: set() for operation in OPERATIONS}
+    for row in coverage['entries']:
+        if row['source'] == 'app/ui/mainwindow2.ui' and row['kind'] == 'QAction':
+            assert row['reviewed'] and row['review_rationale'], row['id']
+            assert row['implementation'] in {'implemented', 'partial', 'deferred'}, row['id']
+        if row['operation']:
+            links[row['operation']].add(row['id'])
+        for operation in row.get('related_operations', []):
+            links[operation].add(row['id'])
+    for operation, contract in OPERATIONS.items():
+        assert set(contract['coverage_entries']) == links[operation], operation

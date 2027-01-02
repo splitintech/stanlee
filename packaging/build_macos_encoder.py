@@ -4,7 +4,7 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import platform
 import shutil
 import subprocess
@@ -45,10 +45,14 @@ def extract(archive, directory):
     with tarfile.open(archive) as source:
         members=source.getmembers()
         if len(members)>100000 or sum(m.size for m in members)>1024*1024*1024:raise ValueError('Source extraction budget exceeded')
+        roots = {PurePosixPath(member.name).parts[0] for member in members if PurePosixPath(member.name).parts}
+        if len(roots) != 1:
+            raise ValueError('Expected one source root')
         source.extractall(directory,filter='data')
-    roots=list(directory.iterdir())
-    if len(roots)!=1 or not roots[0].is_dir():raise ValueError('Expected one source root')
-    return roots[0]
+    root = directory / roots.pop()
+    if not root.is_dir():
+        raise ValueError('Expected a source directory')
+    return root
 
 
 def main():

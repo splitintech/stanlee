@@ -54,6 +54,9 @@ def main():
     required = {'macos-arm64', 'macos-x86_64', 'linux-x86_64', 'windows-x86_64', 'macos-universal-arm64', 'macos-universal-x86_64'}
     if {a.get('target') for a in acceptance if a.get('passed') is True and a.get('controller_revision') == args.revision} != required:
         raise ValueError('All platform and universal acceptance results must match the release revision')
+    wheels = [path for name, path in assets.items() if name.endswith('.whl')]
+    if len(wheels) != 1 or any(result.get('wheel_sha256') != sha(wheels[0]) for result in acceptance):
+        raise ValueError('All targets must accept the exact wheel uploaded with the editor packages')
     for result in acceptance:
         if not any(sha(path) == result['package_sha256'] for name, path in assets.items() if name.startswith('stanlee-experimental-') and name.endswith('.tar.gz')):
             raise ValueError('Acceptance does not identify an uploaded package')

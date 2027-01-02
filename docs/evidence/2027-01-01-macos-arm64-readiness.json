@@ -1,0 +1,191 @@
+{
+  "schema_version": 1,
+  "date": "2027-01-01",
+  "operating_system": "macOS 27.2.1 arm64",
+  "channel": "experimental",
+  "qt": "6.12.0",
+  "archive": {
+    "filename": "stanlee-experimental-macos-arm64-740216863459.tar.gz",
+    "sha256": "e1504fac35c40e76ae0491fdf158797b2e58c4de9a4a53e5bc6116242742a5c8",
+    "ad_hoc_bundle_verification_passed": true
+  },
+  "wheel": {
+    "filename": "stanlee_mcp-0.1.0.dev0-py3-none-any.whl",
+    "sha256": "d196c6ccc84d25483d43a7f5de4df76241cccf0d9ca68b30aadc1c5a9284458c"
+  },
+  "sdist": {
+    "filename": "stanlee_mcp-0.1.0.dev0.tar.gz",
+    "sha256": "85ad656cda7131b215b58b57d83b09d9867fdf4d44d470ebaa43fb80c33598f1"
+  },
+  "encoder": {
+    "version": "FFmpeg 9.0.2",
+    "source_lock_sha256": "4ca52dac5895f0bb6bdc167eb88c9466f4211a81b5f3847b31cf56d56c3ab80c",
+    "local_build": "Resumed from the four compiled and hash-verified locked codec sources, then built FFmpeg."
+  },
+  "installed_sdk": {
+    "checks": [
+      "relocated native startup",
+      "installed SDK stdio",
+      "atomic edit undo/redo",
+      "bitmap region transaction undo",
+      "vector geometry",
+      "native vector transfer undo/redo",
+      "independent sound asset and duration",
+      "camera preview",
+      "save/new/reopen",
+      "four distinct PNG frames",
+      "four-frame 24 FPS movie with audio",
+      "native AVI/WebM with audio",
+      "native GIF/APNG frame counts",
+      "source file preservation",
+      "safe close"
+    ],
+    "additional_formats": {
+      "avi": {
+        "frames": 4,
+        "frame_rate": "24/1",
+        "duration": "0.208980",
+        "audio_streams": 1,
+        "codec": "mpeg4"
+      },
+      "webm": {
+        "frames": 4,
+        "frame_rate": "24/1",
+        "duration": "0.174000",
+        "audio_streams": 1,
+        "codec": "vp9"
+      },
+      "gif": {
+        "frames": 4,
+        "frame_rate": "25/1",
+        "duration": "0.170000",
+        "audio_streams": 0,
+        "codec": "gif"
+      },
+      "apng": {
+        "frames": 4,
+        "frame_rate": "24/1",
+        "duration": null,
+        "audio_streams": 0,
+        "codec": "apng"
+      }
+    },
+    "movie_content": {
+      "mean_absolute_rgb_error_by_frame": [
+        0.105,
+        0.145,
+        0.143,
+        0.171
+      ],
+      "decoded_audio_samples_after_trim": 1206,
+      "decoded_440_hz_amplitude": 5671
+    },
+    "movie": {
+      "width": 320,
+      "height": 240,
+      "frames": 4,
+      "frame_rate": "24/1",
+      "duration": "0.166667",
+      "audio_streams": 1,
+      "codec": "h264"
+    },
+    "passed": true,
+    "target": "macos-arm64",
+    "controller_revision": "b0a7568694a9cff1023d31cf9a2bb0b4be809f2e",
+    "native_revision": "74021686345916a69ef9c983e614e0eec98455d8",
+    "package_sha256": "e1504fac35c40e76ae0491fdf158797b2e58c4de9a4a53e5bc6116242742a5c8",
+    "wheel_sha256": "d196c6ccc84d25483d43a7f5de4df76241cccf0d9ca68b30aadc1c5a9284458c",
+    "package_architectures": [
+      "arm64"
+    ]
+  },
+  "paired_editor": {
+    "passed": true,
+    "preceding_ordinary_package_sha256": "5b5e636208d3bfa88c8e7e4f4cdd0f4ad8469818ddce913fb5346067c3551292",
+    "checks": [
+      "legacy PCL and companion data",
+      "Unicode save and reopen",
+      "workspace rejection",
+      "client reconnect",
+      "checkpoint recovery after native process exit",
+      "ordered PNG frame export"
+    ]
+  },
+  "previous_editor_only_archive": {
+    "sha256": "d5c8a777ab369e824a1ab3913c19d1e98d444f72c92f233456a8cc66fe1f0f09",
+    "codex_cli_passed": true,
+    "codex_cli_version": "0.180.0-alpha.5.1",
+    "reference_pclx_sha256": "0d71c64ed85b96e122e47edb0b797455650110da8b8040cb48e5bf7e76e2ec8e",
+    "clean_install_upgrade_downgrade_reinstall_and_uninstall_passed": true
+  },
+  "nightly_dry_run": "Refused publication with only one of six required architecture acceptance receipts.",
+  "release_qualification_pending": [
+    "trusted signing and notarization",
+    "remaining platforms and client combinations",
+    "full native discovery inventory",
+    "publication"
+  ],
+  "installed_codex_cli": {
+    "client": "codex",
+    "fps": 24,
+    "bitmap_keys": [
+      1,
+      3
+    ],
+    "native_cocoa_window": true,
+    "vector_transfer": true,
+    "pclx_sha256": "a9c60061f9be8b88d385a6d6b95e5c007a345fd2ab661a806dfa9fa176be0d0b",
+    "native_save_reopen_observed": true,
+    "native_preview": [
+      800,
+      600
+    ],
+    "version": "0.180.0-alpha.5.1",
+    "package_sha256": "e1504fac35c40e76ae0491fdf158797b2e58c4de9a4a53e5bc6116242742a5c8",
+    "wheel_sha256": "d196c6ccc84d25483d43a7f5de4df76241cccf0d9ca68b30aadc1c5a9284458c",
+    "artifact_sha256": {
+      "client-reference.pclx": "a9c60061f9be8b88d385a6d6b95e5c007a345fd2ab661a806dfa9fa176be0d0b",
+      "frame-3.png": "8a43acadf78d635ce02ddf87ac1a6adaaca3225e9f9a19a48ba705988b0371b0",
+      "editor-window.png": "85d625b76000b3b349694a5922303f790308cc0ac71f908698665931830a2a92"
+    },
+    "client_configuration": "Scoped local MCP commands for the disposable drawing workspace"
+  },
+  "full_archive_lifecycle": {
+    "preceding_archive_sha256": "f0198c65e34da82368710461422f56cd74d36489b98431599baf99006a63e910",
+    "current_archive_sha256": "e1504fac35c40e76ae0491fdf158797b2e58c4de9a4a53e5bc6116242742a5c8",
+    "reference_drawing_sha256": "a9c60061f9be8b88d385a6d6b95e5c007a345fd2ab661a806dfa9fa176be0d0b",
+    "exports": {
+      "clean_archive_install": [
+        "e491fdf4b0019eaeeef892942666fc6db64e1f0dc45971087e899a4246208349",
+        "e491fdf4b0019eaeeef892942666fc6db64e1f0dc45971087e899a4246208349",
+        "433a38a6227e29144200c1aa5aeffde0aaf0b785338139419982f61b5c5a4339"
+      ],
+      "upgrade": [
+        "e491fdf4b0019eaeeef892942666fc6db64e1f0dc45971087e899a4246208349",
+        "e491fdf4b0019eaeeef892942666fc6db64e1f0dc45971087e899a4246208349",
+        "433a38a6227e29144200c1aa5aeffde0aaf0b785338139419982f61b5c5a4339"
+      ],
+      "downgrade": [
+        "e491fdf4b0019eaeeef892942666fc6db64e1f0dc45971087e899a4246208349",
+        "e491fdf4b0019eaeeef892942666fc6db64e1f0dc45971087e899a4246208349",
+        "433a38a6227e29144200c1aa5aeffde0aaf0b785338139419982f61b5c5a4339"
+      ],
+      "reinstall": [
+        "e491fdf4b0019eaeeef892942666fc6db64e1f0dc45971087e899a4246208349",
+        "e491fdf4b0019eaeeef892942666fc6db64e1f0dc45971087e899a4246208349",
+        "433a38a6227e29144200c1aa5aeffde0aaf0b785338139419982f61b5c5a4339"
+      ]
+    },
+    "uninstall_preserved_artwork": true
+  },
+  "full_archive_suite": {
+    "test_source_revision": "38b3a6e5b80b0d19c23fa5f7dd0cbca412b9ed0b",
+    "archive_sha256": "e1504fac35c40e76ae0491fdf158797b2e58c4de9a4a53e5bc6116242742a5c8",
+    "passed": 249,
+    "skipped": 2,
+    "skip_scope": "Windows-only tests",
+    "failed": 0,
+    "duration_seconds": 182.29,
+    "qt_platform": "Offscreen default, with Cocoa and Darwin multimedia for the two audio-timing fixtures."
+  }
+}

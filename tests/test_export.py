@@ -19,7 +19,9 @@ def test_repeated_camera_label_keeps_the_selected_id():
     assert args[args.index("--camera-id") + 1] == "7"
 
 
-def test_missing_movie_encoder_fails_before_any_output(tmp_path):
+def test_missing_movie_encoder_fails_before_any_output(tmp_path, monkeypatch):
+    # Linux also supports a system encoder. Isolate it from the runner image.
+    monkeypatch.setenv("PATH", str(tmp_path))
     source = tmp_path / "in.pclx"
     source.write_bytes(b"project")
     destination = tmp_path / "out.mp4"

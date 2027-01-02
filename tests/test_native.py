@@ -32,6 +32,9 @@ def native(request):
         environment.update(QT_QPA_PLATFORM=os.environ.get("STANLEE_QPA_PLATFORM", "offscreen"), QT_STYLE_OVERRIDE="Fusion",
                            STANLEE_AUTOMATION="1", STANLEE_DISCOVERY_DIR=str(sessions),
                            STANLEE_WORKSPACES=str(root), STANLEE_SETTINGS_DIR=str(root/"settings"))
+        if getattr(request, 'param', None) == 'native-audio' and os.sys.platform == 'darwin':
+            # AVFoundation reports source durations through the native Cocoa event loop.
+            environment.update(QT_QPA_PLATFORM='cocoa', QT_MEDIA_BACKEND='darwin')
         if getattr(request, 'param', None) == 'isolated-temp':
             temporary = root/'native-temporary'; temporary.mkdir()
             environment.update(TMPDIR=str(temporary), TMP=str(temporary), TEMP=str(temporary))
@@ -112,6 +115,11 @@ def test_native_vector_points_edit_and_restore_through_history(native):
     assert transformed['segments'][0]['y'] == 10 and transformed['segments'][1]['y'] == 0
     mutate(service, session, 'history.undo', {})
     assert inspect()['curves'][0]['segments'][0]['y'] == 0
+    mutate(service, session, 'vector.delete_points', {'index': layer, 'frame': 1,
+        'points': [{'curve': 0, 'vertex': 1}]})
+    assert inspect()['curves'][0]['segment_count'] == 1
+    mutate(service, session, 'history.undo', {})
+    assert inspect()['curves'][0]['segment_count'] == 2
     mutate(service, session, 'vector.remove_point', {'index': layer, 'frame': 1, 'curve': 0, 'vertex': 1})
     assert inspect()['curves'][0]['segment_count'] == 1
     mutate(service, session, 'history.undo', {})
@@ -749,6 +757,83 @@ def test_native_vector_geometry_styles_transforms_and_save(native):
     assert inspect()['curve_count']==1
 
 
+def test_native_vector_transfer_undo_reopen_and_batch_rollback(native):
+    service, session, root = native
+    source = mutate(service, session, "layer.create", {"type": "vector", "name": "Source"})["layer_index"]
+    destination = mutate(service, session, "layer.create", {"type": "vector", "name": "Destination"})["layer_index"]
+    mutate(service, session, "timeline.add_key", {"frame": 3})
+    points = [(15, -15), (15, 15), (-15, 15), (-15, -15)]
+    drawing = {
+        "origin": {"x": -15, "y": -15, "pressure": .5},
+        "segments": [{"x": x, "y": y, "c1x": x, "c1y": y, "c2x": x, "c2y": y, "pressure": .75}
+                     for x, y in points],
+        "color_index": 0, "width": 3, "variable_width": True,
+    }
+    mutate(service, session, "vector.path", {**drawing, "index": source, "frame": 1})
+    mutate(service, session, "vector.fill", {"index": source, "frame": 1, "curves": [0], "color_index": 0})
+    mutate(service, session, "vector.path", {**drawing, "index": destination, "frame": 3})
+    transfer = {"index": source, "frame": 1, "target_index": destination, "target_frame": 3,
+                "curves": [0], "dx": 40, "dy": -6}
+
+    def inspect(index, frame):
+        details = service.command(session, "vector.inspect", {"index": index, "frame": frame})
+        return details["curves"], details["areas"]
+
+    source_before = inspect(source, 1)
+    destination_before = inspect(destination, 3)
+    for invalid, error in [
+        ({"target_frame": 2}, "invalid_context"),
+        ({"target_index": 1}, "invalid_context"),
+        ({"target_index": source, "target_frame": 1, "cut": True}, "invalid_context"),
+        ({"curves": [1]}, "invalid_selection"),
+        ({"curves": [0, 0]}, "invalid_arguments"),
+    ]:
+        with pytest.raises(StanleeError, match=error):
+            mutate(service, session, "vector.transfer", {**transfer, **invalid})
+        assert inspect(source, 1) == source_before
+        assert inspect(destination, 3) == destination_before
+
+    mutate(service, session, "vector.transfer", transfer)
+    assert inspect(source, 1) == source_before
+    copied_curves, copied_areas = inspect(destination, 3)
+    assert len(copied_curves) == 2 and len(copied_areas) == 1
+    new_curve = copied_curves[1]
+    assert new_curve["origin"] == {"x": 25, "y": -21, "pressure": .5}
+    assert new_curve["width"] == 3 and new_curve["variable_width"] is True
+    assert new_curve["segments"][0]["c1x"] == 55 and new_curve["segments"][0]["c2y"] == -21
+    assert new_curve["segments"][0]["pressure"] == .75
+    assert {vertex["curve"] for vertex in copied_areas[0]["vertices"]} == {1}
+    assert copied_areas[0]["color_index"] == source_before[1][0]["color_index"]
+
+    mutate(service, session, "history.undo", {})
+    assert inspect(destination, 3) == destination_before
+    with pytest.raises(StanleeError, match="invalid_context"):
+        mutate(service, session, "edit.batch", {"operations": [
+            {"operation": "vector.transfer", "arguments": {**transfer, "cut": True}},
+            {"operation": "timeline.move_key", "arguments": {"index": destination, "from": 3, "to": 1}},
+        ]})
+    assert inspect(source, 1) == source_before
+    assert inspect(destination, 3) == destination_before
+    mutate(service, session, "history.redo", {})
+    assert inspect(destination, 3) == (copied_curves, copied_areas)
+    mutate(service, session, "history.undo", {})
+
+    mutate(service, session, "vector.transfer", {**transfer, "cut": True})
+    assert inspect(source, 1) == ([], [])
+    assert inspect(destination, 3) == (copied_curves, copied_areas)
+    mutate(service, session, "history.undo", {})
+    assert inspect(source, 1) == source_before
+    assert inspect(destination, 3) == destination_before
+    mutate(service, session, "history.redo", {})
+
+    path = root / "転送-reference.pclx"
+    mutate(service, session, "document.save", {"path": str(path)})
+    mutate(service, session, "document.new", {"discard": True})
+    mutate(service, session, "document.open", {"path": str(path)})
+    assert inspect(source, 1) == ([], [])
+    assert inspect(destination, 3) == (copied_curves, copied_areas)
+
+
 def test_native_palette_roundtrip_and_used_color_guard(native):
     service,session,root=native
     original=service.command(session,'palette.inspect',{})['colors']
@@ -756,6 +841,10 @@ def test_native_palette_roundtrip_and_used_color_guard(native):
     colors=service.command(session,'palette.inspect',{})['colors'];index=len(colors)-1
     assert colors[-1]['name']=='Accent'
     mutate(service,session,'palette.update',{'index':index,'name':'Changed','color':'#aa3344'})
+    mutate(service,session,'palette.move',{'index':index,'target':0})
+    assert service.command(session,'palette.inspect',{})['colors'][0]['name']=='Changed'
+    mutate(service,session,'history.undo',{})
+    assert service.command(session,'palette.inspect',{})['colors'][-1]['name']=='Changed'
     path=root/'palette.xml';mutate(service,session,'palette.export',{'path':str(path)})
     assert path.is_file()
     mutate(service,session,'palette.remove',{'index':index})
@@ -768,6 +857,7 @@ def test_native_palette_roundtrip_and_used_color_guard(native):
         mutate(service,session,'edit.batch',{'operations':[{'operation':'palette.import','arguments':{'path':str(path)}}]})
 
 
+@pytest.mark.parametrize("native", ["native-audio"], indirect=True)
 def test_native_sound_asset_import_undo_source_independence_and_timing(native):
     import wave
     service,session,root=native
@@ -798,7 +888,20 @@ def test_native_sound_asset_import_undo_source_independence_and_timing(native):
 
 def test_native_playback_view_and_safe_close(native):
     service,session,root=native
+    capabilities = service.command(session, 'session.capabilities', {})
+    assert {'playback.set', 'events.poll', 'vector.transfer'} <= set(capabilities['operations'])
+    # Playback advances revisions. Give the stop command a full frame interval
+    # to inspect and dispatch under load.
+    mutate(service,session,'project.fps',{'fps':1})
+    before = service.command(session, 'events.poll', {})['latest']
     mutate(service,session,'project.playback',{'loop':True,'ranged':True,'start':2,'end':8})
+    started = mutate(service,session,'playback.set',{'playing':True,'sound':False})
+    assert started['playback']['playing'] is True
+    stopped = mutate(service,session,'playback.set',{'playing':False})
+    assert stopped['playback']['playing'] is False
+    events = service.command(session, 'events.poll', {'after': before})
+    assert {'project.playback', 'playback.set'} <= {event['kind'] for event in events['events']}
+    assert not events['gap'] and events['latest'] > before
     assert service.inspect(session)['playback']['loop']
     mutate(service,session,'history.undo',{})
     assert not service.inspect(session)['playback']['loop']
@@ -1050,6 +1153,7 @@ def test_repeated_camera_label_exports_only_the_selected_id(native):
     assert difference > 5, "The selected camera id must not render the other camera with the same label"
 
 
+@pytest.mark.parametrize("native", ["native-audio"], indirect=True)
 def test_native_audio_document_exports_exit_cleanly_repeatedly(native):
     import wave
     service, session, root = native

@@ -1,6 +1,7 @@
 name: Native baseline and bridge
 on:
   push:
+    branches: [main]
     paths-ignore: ['docs/**', '**.md']
   pull_request:
     paths-ignore: ['docs/**', '**.md']
@@ -19,7 +20,7 @@ jobs:
           - {os: ubuntu-latest, qt: '5.15.2', arch: gcc_64, modules: ''}
           - {os: ubuntu-latest, qt: '6.5.3', arch: gcc_64, modules: 'qtmultimedia'}
           - {os: macos-15-intel, qt: '5.15.2', arch: clang_64, modules: ''}
-          - {os: macos-14, qt: '6.5.3', arch: clang_64, modules: 'qtmultimedia'}
+          - {os: macos-15, qt: '6.5.3', arch: clang_64, modules: 'qtmultimedia'}
           - {os: windows-2022, qt: '5.15.2', arch: win64_msvc2019_64, modules: ''}
           - {os: windows-2022, qt: '6.5.3', arch: win64_msvc2019_64, modules: 'qtmultimedia'}
     runs-on: ${{ matrix.os }}
@@ -53,6 +54,14 @@ jobs:
           fetch-depth: 0
       - name: Verify bundled fixes and native ancestry
         run: python scripts/verify_native_fixes.py --native native-bridge
+      - name: Select the SDK that ships the legacy Qt OpenGL frameworks
+        if: runner.os == 'macOS' && matrix.qt == '6.5.3'
+        shell: bash
+        run: |
+          developer=/Applications/Xcode_16.4.app/Contents/Developer
+          sdk=$(DEVELOPER_DIR="$developer" xcrun --sdk macosx --show-sdk-path)
+          test -d "$sdk/System/Library/Frameworks/AGL.framework"
+          echo "DEVELOPER_DIR=$developer" >> "$GITHUB_ENV"
       - name: Linux dependencies
         if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libgl1-mesa-dev libegl1 libxkbcommon-x11-0 libxcb-cursor0 libpulse0 ffmpeg
