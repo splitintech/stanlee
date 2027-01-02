@@ -56,7 +56,7 @@ def inventory(root):
                 continue
             rel = path.relative_to(root).as_posix()
             public = False
-            for number, line in enumerate(path.read_text(errors="replace").splitlines(), 1):
+            for number, line in enumerate(path.read_text(encoding="utf-8", errors="replace").splitlines(), 1):
                 if re.match(r"\s*(public|signals|public slots)\s*:", line):
                     public = True
                 elif re.match(r"\s*(private|protected)( slots)?\s*:", line):
@@ -88,7 +88,7 @@ def main():
     discovered = inventory(args.source)
     revision = subprocess.check_output(["git", "-C", str(args.source), "rev-parse", "HEAD"], text=True).strip()
     if args.check:
-        old = json.loads(args.output.read_text())["entries"]
+        old = json.loads(args.output.read_text(encoding="utf-8"))["entries"]
         def surface(rows):
             return {row["id"]: row["fingerprint"] for row in rows}
         before, after = surface(old), surface(discovered)
@@ -96,7 +96,7 @@ def main():
         changed = sorted(k for k in before.keys() & after.keys() if before[k] != after[k])
         print(json.dumps({"added": added, "removed": removed, "changed": changed}, indent=2))
         raise SystemExit(bool(added or removed or changed))
-    old_document = json.loads(args.output.read_text()) if args.output.exists() else {}
+    old_document = json.loads(args.output.read_text(encoding="utf-8")) if args.output.exists() else {}
     old_entries = old_document.get('entries', [])
     annotations = {e["id"]: e for e in old_entries}
     for entry in discovered:
